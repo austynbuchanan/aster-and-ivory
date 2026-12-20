@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { contactEmail, siteShortName } from '../site';
+---
+
+<Layout
+  title="Trip inquiry"
+  description="Share destination ideas, dates, travelers, and budget so Aster & Ivory Travel Company can begin planning a bespoke trip."
+>
+  <section class="page-hero wrap">
+    <p class="eyebrow">Inquire</p>
+    <h1>Start with a few details.</h1>
+    <p>
+      Tell us where you hope to go, when you might travel, and who is coming. A few details are
+      enough to begin the conversation.
+    </p>
+  </section>
+
+  <section class="wrap form-layout">
+    <aside class="panel">
+      <h2>What happens next</h2>
+      <p>
+        After an inquiry arrives, Jess reviews the notes and replies with a few questions or a time
+        to talk. There is no obligation to book from the first conversation.
+      </p>
+      <p class="contact-note">
+        Prefer to write directly? Email{' '}
+        <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        {' '}and {siteShortName} will follow up.
+      </p>
+    </aside>
+    <div class="form-stack">
+      <InquiryForm />
+    </div>
+  </section>
+</Layout>

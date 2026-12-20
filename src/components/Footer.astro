@@ -1,0 +1,23 @@
+---
+import Logo from './Logo.astro';
+import { advisorName, contactEmail, navItems, siteName, siteShortName } from '../site';
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <Logo size="footer" decorative />
+      <div>
+        <p><strong>{siteName}</strong></p>
+        <p>Bespoke travel planning with {advisorName}.</p>
+        <p>
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        </p>
+      </div>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a href={`mailto:${contactEmail}`}>Email {siteShortName}</a>
+    </nav>
+  </div>
+</footer>

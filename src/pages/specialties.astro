@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { processSteps, specialties } from '../site';
+---
+
+<Layout
+  title="Trip specialties & process"
+  description="Explore Aster & Ivory Travel Company trip specialties and the four-step planning process, from discovery through travel."
+>
+  <section class="page-hero wrap">
+    <p class="eyebrow">Specialties & process</p>
+    <h1>The kinds of trips we love to plan.</h1>
+    <p>
+      Placeholder specialties for the pilot site. Each card can be rewritten with real destinations,
+      sample itineraries, or the trips Jess most wants to be known for.
+    </p>
+  </section>
+
+  <section class="section wrap">
+    <div class="card-grid">
+      {
+        specialties.map((item) => (
+          <article class="card">
+            <h3>{item.title}</h3>
+            <p>{item.detail}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-heading">
+      <p class="eyebrow">Planning process</p>
+      <h2>Discovery, itinerary, booking, travel.</h2>
+      <p>A simple sequence keeps the work clear for both traveler and advisor.</p>
+    </div>
+    <div class="process-grid">
+      {
+        processSteps.map((item) => (
+          <article class="process-card">
+            <span class="step-label">{item.step}</span>
+            <h3>{item.title}</h3>
+            <p>{item.summary}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta-band">
+      <h2>Have a trip in mind?</h2>
+      <p>Send a few notes and Aster & Ivory will follow up with next steps.</p>
+      <div class="cta-row">
+        <a class="button" href="/inquire/">Start a trip inquiry</a>
+      </div>
+    </div>
+  </section>
+</Layout>

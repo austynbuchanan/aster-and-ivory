@@ -1,0 +1,43 @@
+---
+import { logo } from '../site';
+
+interface Props {
+  size?: 'header' | 'hero' | 'footer';
+  decorative?: boolean;
+}
+
+const { size = 'header', decorative = false } = Astro.props;
+
+const display = {
+  header: 72,
+  hero: 240,
+  footer: 96,
+}[size];
+
+const sizes = {
+  header: '72px',
+  hero: '(max-width: 44rem) 240px, 256px',
+  footer: '96px',
+}[size];
+const loading = size === 'footer' ? 'lazy' : 'eager';
+const fetchPriority = size === 'hero' ? 'high' : 'auto';
+---
+
+<picture class:list={['brand-logo', `brand-logo-${size}`]}>
+  <source
+    type="image/webp"
+    srcset={`${logo.webp256} 256w, ${logo.webp512} 512w, ${logo.webp1024} 1024w`}
+    sizes={sizes}
+  />
+  <img
+    src={logo.png512}
+    srcset={`${logo.png256} 256w, ${logo.png512} 512w, ${logo.png1024} 1024w`}
+    sizes={sizes}
+    width={display}
+    height={display}
+    alt={decorative ? '' : logo.alt}
+    decoding={size === 'hero' ? 'sync' : 'async'}
+    loading={loading}
+    fetchpriority={fetchPriority}
+  />
+</picture>
