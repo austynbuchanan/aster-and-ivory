@@ -2,7 +2,7 @@
 
 Plain static [Astro](https://astro.build/) starter for **Aster & Ivory Travel Company**, a boutique travel agency pilot website. Content lives in this repository and is meant to be edited directly. There is no CMS, database, or server adapter.
 
-This project is set up for a later **Cloudflare Pages** connection. Do not treat a local build as a live deploy.
+This project is set up for a later **Cloudflare Pages** or **Cloudflare Workers** static-assets connection. `wrangler.jsonc` tells Workers Builds to publish the plain `dist/` output. Do not treat a local build as a live deploy.
 
 Official domain: [https://asterandivorytravel.com](https://asterandivorytravel.com)  
 Contact: [jess@asterandivorytravel.com](mailto:jess@asterandivorytravel.com)
@@ -37,6 +37,7 @@ src/pages/              File-based routes
 src/site.ts             Brand details, contact email, navigation, and placeholder copy
 src/styles/global.css   Site-wide styling
 astro.config.mjs        Static output, site URL, sitemap
+wrangler.jsonc          Workers static-assets deploy of `dist/` (no SSR adapter)
 ```
 
 Routes:
@@ -100,6 +101,19 @@ When you are ready to host the site (this starter does not deploy itself):
 6. Save and deploy from the Cloudflare Pages dashboard.
 
 Cloudflare Pages serves the static `dist/` folder. No Astro SSR adapter is required.
+
+## Connect to Cloudflare Workers
+
+Workers Builds can deploy the same static `dist/` output using `wrangler.jsonc` at the repository root. That file names the Worker `aster-and-ivory`, points `assets.directory` at `./dist`, and serves `404.html` for unmatched routes. An empty `previews` block is included so pull-request preview builds can run `npx wrangler preview`. There is no Worker script and no `@astrojs/cloudflare` adapter.
+
+When you are ready to host the site this way (this starter does not deploy itself):
+
+1. In Cloudflare Workers Builds, connect this repository.
+2. Set the Worker name to `aster-and-ivory` so it matches `wrangler.jsonc`.
+3. Set **Build command** to `npm run build` and keep the default **Deploy command** (`npx wrangler deploy`).
+4. Set **Node.js version** to `22` if needed, and add the same `SITE_URL`, `PUBLIC_FORMSPREE_ENDPOINT`, and `PUBLIC_TURNSTILE_SITE_KEY` environment variables used for Pages.
+
+Workers static assets serve the built files from `dist/`. No CLI flags or SSR adapter are required.
 
 ## Editing content
 
