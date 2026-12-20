@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers static-assets deploy for this plain static Astro site.
+  // No Worker script (`main`) and no SSR adapter: Wrangler uploads `dist/` only.
+  "name": "aster-and-ivory",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
