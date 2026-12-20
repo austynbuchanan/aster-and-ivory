@@ -104,7 +104,7 @@ Cloudflare Pages serves the static `dist/` folder. No Astro SSR adapter is requi
 
 ## Connect to Cloudflare Workers
 
-Workers Builds can deploy the same static `dist/` output using `wrangler.jsonc` at the repository root. That file names the Worker `aster-and-ivory`, points `assets.directory` at `./dist`, and serves `404.html` for unmatched routes. There is no Worker script and no `@astrojs/cloudflare` adapter.
+Workers Builds can deploy the same static `dist/` output using `wrangler.jsonc` at the repository root. That file names the Worker `aster-and-ivory`, points `assets.directory` at `./dist`, and serves `404.html` for unmatched routes. An empty `previews` block is included so pull-request preview builds can run `npx wrangler preview`. There is no Worker script and no `@astrojs/cloudflare` adapter.
 
 When you are ready to host the site this way (this starter does not deploy itself):
 
