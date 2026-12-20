@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Logo from '../components/Logo.astro';
+import { processSteps, siteName, siteShortName, specialties } from '../site';
+---
+
+<Layout
+  title={siteName}
+  description="Aster & Ivory Travel Company designs bespoke itineraries, thoughtful hotels, and calm planning from first conversation to the journey home."
+>
+  <section class="hero wrap">
+    <div class="hero-layout">
+      <Logo size="hero" />
+      <div>
+        <p class="eyebrow">{siteName}</p>
+        <span class="hero-rule" aria-hidden="true"></span>
+        <h1>Travel, planned with a lighter hand.</h1>
+        <p class="lede">
+          {siteShortName} designs bespoke trips for people who want the details handled well — the
+          routing, the rooms, the pacing — so the journey itself can stay unhurried.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="/inquire/">Start a trip inquiry</a>
+          <a class="button button-secondary" href="/specialties/">See specialties</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="split">
+      <div class="section-heading">
+        <p class="eyebrow">How we work</p>
+        <h2>Bespoke planning, without the noise.</h2>
+      </div>
+      <div class="prose">
+        <p>
+          This pilot site is a starting point for Jess and {siteShortName}. The copy is placeholder,
+          ready to be rewritten in the repository as the studio voice settles.
+        </p>
+        <p>
+          The work itself is straightforward: listen closely, propose a clear itinerary, book with
+          care, and remain available while you travel.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-heading">
+      <p class="eyebrow">Trip specialties</p>
+      <h2>Journeys shaped around the occasion.</h2>
+    </div>
+    <div class="card-grid">
+      {
+        specialties.map((item) => (
+          <article class="card">
+            <h3>{item.title}</h3>
+            <p>{item.summary}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-heading">
+      <p class="eyebrow">Planning process</p>
+      <h2>Four quiet steps from idea to departure.</h2>
+    </div>
+    <div class="process-grid">
+      {
+        processSteps.map((item) => (
+          <article class="process-card">
+            <span class="step-label">{item.step}</span>
+            <h3>{item.title}</h3>
+            <p>{item.summary}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta-band">
+      <p class="eyebrow">Begin here</p>
+      <h2>Tell us where you would like to go.</h2>
+      <p>Share a destination, a season, or just a feeling for the trip. The inquiry form is the first step.</p>
+      <div class="cta-row">
+        <a class="button" href="/inquire/">Open the inquiry form</a>
+      </div>
+    </div>
+  </section>
+</Layout>

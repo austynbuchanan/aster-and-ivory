@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { advisorName, siteName } from '../site';
+---
+
+<Layout
+  title="About"
+  description="Meet Jess and Aster & Ivory Travel Company, a boutique travel advisor studio for thoughtful, personally planned journeys."
+>
+  <section class="page-hero wrap">
+    <p class="eyebrow">About</p>
+    <h1>A small studio for carefully made trips.</h1>
+    <p>
+      {siteName} is a placeholder story for {advisorName}, written so the About page has a real
+      structure before the final biography is added.
+    </p>
+  </section>
+
+  <section class="section wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow">Jess</p>
+        <h2>An advisor who plans the way she likes to travel.</h2>
+      </div>
+      <div class="prose">
+        <p>
+          Jess founded Aster & Ivory to offer a more personal kind of travel planning: fewer tabs open,
+          better questions asked, and itineraries that leave room for the unexpected afternoon.
+        </p>
+        <p>
+          This paragraph is intentionally unfinished. Replace it with Jess’s background, the places
+          she returns to, and the clients she most enjoys working with.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-heading">
+      <p class="eyebrow">Why work with a travel advisor</p>
+      <h2>The value is in the judgment, not just the booking.</h2>
+    </div>
+    <div class="card-grid">
+      <article class="card">
+        <h3>A clearer plan</h3>
+        <p>Routing, pacing, and hotel choices are considered together, so the trip feels coherent from the first day.</p>
+      </article>
+      <article class="card">
+        <h3>Better-fit stays</h3>
+        <p>Properties are matched to the occasion, the travelers, and the neighborhood — not only to a star rating.</p>
+      </article>
+      <article class="card">
+        <h3>Time returned</h3>
+        <p>Research, holds, and confirmations are handled in one place, with a single person accountable for the details.</p>
+      </article>
+      <article class="card">
+        <h3>Support while away</h3>
+        <p>If a flight shifts or a reservation needs attention, there is someone who already knows the itinerary.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta-band">
+      <h2>Ready to talk through a trip?</h2>
+      <p>The inquiry form is the simplest way to begin. A short note is enough.</p>
+      <div class="cta-row">
+        <a class="button" href="/inquire/">Inquire with {siteName}</a>
+      </div>
+    </div>
+  </section>
+</Layout>
