@@ -44,8 +44,12 @@ import {
     <p>
       Seller of Travel: {sellerOfTravelLine}
     </p>
-    <p>
-      {siteShortName} · {email} · {phoneDisplay}
+    <p class="footer-contact-line">
+      <span>{siteShortName}</span>
+      <span aria-hidden="true">·</span>
+      <a href={`mailto:${email}`}>{email}</a>
+      <span aria-hidden="true">·</span>
+      <a href={phoneHref}>{phoneDisplay}</a>
     </p>
   </div>
 </footer>
