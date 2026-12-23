@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { navItems, siteName, siteShortName, siteTagline } from '../site';
+import { links, navItems, siteName, siteShortName, siteTagline } from '../data/site';
 
 const pathname = Astro.url.pathname;
 const currentPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
@@ -39,22 +39,15 @@ function isCurrent(href: string) {
         {
           navItems.map((item) => (
             <li>
-              {item.href === '/inquire/' ? (
-                <a
-                  class="button nav-cta"
-                  href={item.href}
-                  aria-current={isCurrent(item.href) ? 'page' : undefined}
-                >
-                  {item.label}
-                </a>
-              ) : (
-                <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-                  {item.label}
-                </a>
-              )}
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
             </li>
           ))
         }
+        <li>
+          <a class="button nav-cta" href={links.discoveryCallUrl}>Book a Discovery Call</a>
+        </li>
       </ul>
     </nav>
   </div>

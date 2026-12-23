@@ -1,71 +1,39 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { advisorName, siteName } from '../site';
+import PhotoFrame from '../components/PhotoFrame.astro';
+import { aboutBio, links, photos } from '../data/site';
 ---
 
 <Layout
   title="About"
-  description="Meet Jess and Aster & Ivory Travel Company, a boutique travel advisor studio for thoughtful, personally planned journeys."
+  description="Meet Jessica, owner of Aster & Ivory Travel Company. She plans romantic, all-inclusive Caribbean getaways for couples who rarely get the chance to slow down."
 >
   <section class="page-hero wrap">
     <p class="eyebrow">About</p>
-    <h1>A small studio for carefully made trips.</h1>
-    <p>
-      {siteName} is a placeholder story for {advisorName}, written so the About page has a real
-      structure before the final biography is added.
-    </p>
+    <h1>Jessica, owner of Aster &amp; Ivory Travel Company.</h1>
+    <p>Romantic, all-inclusive Caribbean getaways, planned with the same care I would want for my own trip.</p>
   </section>
 
   <section class="section wrap">
-    <div class="split">
-      <div>
-        <p class="eyebrow">Jess</p>
-        <h2>An advisor who plans the way she likes to travel.</h2>
-      </div>
+    <div class="about-layout">
+      <PhotoFrame
+        src={photos.jessica.src}
+        alt={photos.jessica.alt}
+        label="Jessica"
+        variant="portrait"
+      />
       <div class="prose">
-        <p>
-          Jess founded Aster & Ivory to offer a more personal kind of travel planning: fewer tabs open,
-          better questions asked, and itineraries that leave room for the unexpected afternoon.
-        </p>
-        <p>
-          This paragraph is intentionally unfinished. Replace it with Jess’s background, the places
-          she returns to, and the clients she most enjoys working with.
-        </p>
+        {aboutBio.map((paragraph) => <p>{paragraph}</p>)}
       </div>
-    </div>
-  </section>
-
-  <section class="section wrap">
-    <div class="section-heading">
-      <p class="eyebrow">Why work with a travel advisor</p>
-      <h2>The value is in the judgment, not just the booking.</h2>
-    </div>
-    <div class="card-grid">
-      <article class="card">
-        <h3>A clearer plan</h3>
-        <p>Routing, pacing, and hotel choices are considered together, so the trip feels coherent from the first day.</p>
-      </article>
-      <article class="card">
-        <h3>Better-fit stays</h3>
-        <p>Properties are matched to the occasion, the travelers, and the neighborhood — not only to a star rating.</p>
-      </article>
-      <article class="card">
-        <h3>Time returned</h3>
-        <p>Research, holds, and confirmations are handled in one place, with a single person accountable for the details.</p>
-      </article>
-      <article class="card">
-        <h3>Support while away</h3>
-        <p>If a flight shifts or a reservation needs attention, there is someone who already knows the itinerary.</p>
-      </article>
     </div>
   </section>
 
   <section class="wrap">
     <div class="cta-band">
-      <h2>Ready to talk through a trip?</h2>
-      <p>The inquiry form is the simplest way to begin. A short note is enough.</p>
+      <h2>If this sounds like the trip you need, let’s talk.</h2>
+      <p>The discovery call is complimentary, and it is the easiest way to see whether we are a good fit.</p>
       <div class="cta-row">
-        <a class="button" href="/inquire/">Inquire with {siteName}</a>
+        <a class="button" href={links.discoveryCallUrl}>Book a Discovery Call</a>
       </div>
     </div>
   </section>

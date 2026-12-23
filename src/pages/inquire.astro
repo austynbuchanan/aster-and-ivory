@@ -1,37 +1,92 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import InquiryForm from '../components/InquiryForm.astro';
-import { contactEmail, siteShortName } from '../site';
+import {
+  discoveryCallIsExternal,
+  email,
+  hasTernInquiry,
+  links,
+  phoneDisplay,
+  phoneHref,
+} from '../data/site';
 ---
 
 <Layout
-  title="Trip inquiry"
-  description="Share destination ideas, dates, travelers, and budget so Aster & Ivory Travel Company can begin planning a bespoke trip."
+  title="Inquire"
+  description="Book a complimentary discovery call or send a trip inquiry to Aster & Ivory Travel Company."
 >
   <section class="page-hero wrap">
     <p class="eyebrow">Inquire</p>
-    <h1>Start with a few details.</h1>
+    <h1>Start with a discovery call, or send a few notes.</h1>
     <p>
-      Tell us where you hope to go, when you might travel, and who is coming. A few details are
-      enough to begin the conversation.
+      The first conversation is complimentary. After that, I can prepare a personalized quote if you
+      want to keep going.
     </p>
   </section>
 
-  <section class="wrap form-layout">
-    <aside class="panel">
-      <h2>What happens next</h2>
+  <section class="section wrap inquire-block" id="discovery-call">
+    <div class="panel inquire-panel">
+      <p class="eyebrow">Discovery call</p>
+      <h2>Book a Discovery Call</h2>
       <p>
-        After an inquiry arrives, Jess reviews the notes and replies with a few questions or a time
-        to talk. There is no obligation to book from the first conversation.
+        This is a one-hour conversation. I will get to know you, your travel preferences, and what
+        you want to get out of the trip. You can schedule it directly once the calendar is live.
+      </p>
+      {
+        discoveryCallIsExternal ? (
+          <p class="hero-actions">
+            <a class="button" href={links.discoveryCallUrl}>Open the booking calendar</a>
+          </p>
+        ) : (
+          <>
+            <p>
+              The online calendar is being set up. Until then, email or call and I will find a time
+              that works.
+            </p>
+            <p class="contact-note">
+              <a href={`mailto:${email}`}>{email}</a>
+              {' · '}
+              <a href={phoneHref}>{phoneDisplay}</a>
+            </p>
+          </>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="wrap form-layout" id="trip-inquiry">
+    <aside class="panel">
+      <p class="eyebrow">Trip inquiry</p>
+      <h2>Tell me about the trip</h2>
+      <p>
+        Share the occasion, who is traveling, and any resort ideas you already have. A few details
+        are enough to begin.
       </p>
       <p class="contact-note">
-        Prefer to write directly? Email{' '}
-        <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
-        {' '}and {siteShortName} will follow up.
+        Prefer to write or call directly?
+        <br />
+        <a href={`mailto:${email}`}>{email}</a>
+        <br />
+        <a href={phoneHref}>{phoneDisplay}</a>
       </p>
     </aside>
     <div class="form-stack">
-      <InquiryForm />
+      {
+        hasTernInquiry ? (
+          <div class="panel">
+            <p>
+              The trip inquiry form opens in a new page so you can send your details securely.
+            </p>
+            <p class="hero-actions">
+              <a class="button" href={links.ternInquiryUrl} rel="noopener noreferrer">
+                Open the trip inquiry form
+              </a>
+            </p>
+          </div>
+        ) : (
+          <InquiryForm />
+        )
+      }
     </div>
   </section>
 </Layout>

@@ -1,0 +1,25 @@
+---
+interface Props {
+  src?: string;
+  alt: string;
+  label?: string;
+  variant?: 'tile' | 'portrait' | 'wide';
+}
+
+const { src = '', alt, label, variant = 'tile' } = Astro.props;
+const hasPhoto = src.trim().length > 0;
+---
+
+<figure class:list={['photo-frame', `photo-frame-${variant}`]}>
+  {
+    hasPhoto ? (
+      <img src={src} alt={alt} loading={variant === 'portrait' ? 'eager' : 'lazy'} />
+    ) : (
+      <div class="photo-frame-placeholder" role="img" aria-label={alt}>
+        <span class="photo-frame-arch" aria-hidden="true"></span>
+        <span class="photo-frame-mark" aria-hidden="true">A &amp; I</span>
+        {label && <span class="photo-frame-label">{label}</span>}
+      </div>
+    )
+  }
+</figure>

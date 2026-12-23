@@ -1,11 +1,11 @@
 # Aster & Ivory Travel Company
 
-Plain static [Astro](https://astro.build/) starter for **Aster & Ivory Travel Company**, a boutique travel agency pilot website. Content lives in this repository and is meant to be edited directly. There is no CMS, database, or server adapter.
+Plain static [Astro](https://astro.build/) site for **Aster & Ivory Travel Company**. Content lives in this repository and is meant to be edited directly. There is no CMS, database, or server adapter.
 
 This project is set up for a later **Cloudflare Pages** or **Cloudflare Workers** static-assets connection. `wrangler.jsonc` tells Workers Builds to publish the plain `dist/` output. Do not treat a local build as a live deploy.
 
 Official domain: [https://asterandivorytravel.com](https://asterandivorytravel.com)  
-Contact: [jess@asterandivorytravel.com](mailto:jess@asterandivorytravel.com)
+Contact: [jess@asterandivorytravel.com](mailto:jess@asterandivorytravel.com) · (937) 272-5173
 
 ## Local development
 
@@ -31,10 +31,10 @@ npm run check    # Astro + TypeScript diagnostics
 ```text
 public/                 Static files copied as-is (favicons, robots.txt, logo images)
 public/images/          Original logo plus web-optimized PNG/WebP and Open Graph image
-src/components/         Header, footer, logo, inquiry form
+src/components/         Header, footer, logo, inquiry form, photo frames, signup band
+src/data/site.ts        Brand details, contact, upcoming links, copy, photo slots, colors
 src/layouts/Layout.astro Shared HTML shell, SEO, Open Graph
 src/pages/              File-based routes
-src/site.ts             Brand details, contact email, navigation, and placeholder copy
 src/styles/global.css   Site-wide styling
 astro.config.mjs        Static output, site URL, sitemap
 wrangler.jsonc          Workers static-assets deploy of `dist/` (no SSR adapter)
@@ -43,10 +43,42 @@ wrangler.jsonc          Workers static-assets deploy of `dist/` (no SSR adapter)
 Routes:
 
 - `/` Home
-- `/specialties/` Trip specialties and planning process
-- `/about/` Jess and Aster & Ivory Travel Company
-- `/inquire/` Trip inquiry form
-- `/thank-you/` Formspree confirmation page (`noindex`)
+- `/specialties/` Honeymoons, milestones, reconnecting trips, small groups, and Sandals
+- `/about/` Jessica and Aster & Ivory Travel Company
+- `/inquire/` Discovery call and trip inquiry
+- `/thank-you/` Form confirmation page (`noindex`)
+
+## Brand color palette
+
+Use these exact hex values on the website, itineraries, business cards, and Canva or Tern templates. The same list lives in `src/data/site.ts` as `brandColors`.
+
+| Role | Hex | Use |
+| --- | --- | --- |
+| Warm ivory | `#F7F2EA` | Page background, light surfaces |
+| Travertine | `#EFE7DA` | Secondary stone background |
+| Linen | `#E5DAC7` | Photo frames, quiet fills |
+| Antique gold | `#B48A2E` | Rules, borders, decorative gold |
+| Antique gold, deep | `#7A5A16` | Small gold text (keeps WCAG AA contrast) |
+| Slate / ocean blue | `#3D5A6C` | Body copy and supporting text |
+| Charcoal navy | `#1E2B34` | Headings, buttons, footer emphasis |
+
+Typography: **Cinzel** for headings, **Source Sans 3** for body text.
+
+## Upcoming links and photos
+
+Edit `src/data/site.ts`. Each upcoming item is a one-line change:
+
+| Key | Current fallback |
+| --- | --- |
+| `links.discoveryCallUrl` | `/inquire/#discovery-call` until the Google Calendar / Google Meet booking link is ready |
+| `links.ternInquiryUrl` | Empty. `/inquire/` shows the built-in inquiry and contact option |
+| `links.newsletterActionUrl` | Empty. The signup band asks visitors to email instead of posting a broken form |
+| `links.facebookUrl` | Empty. The Facebook link is omitted until the page exists |
+| `photos.*.src` | Empty. Architectural frames stay in place until Tern resort photos and Jessica’s portrait are added |
+
+To add a photo, put the file in `public/images/` and set the matching `src`, for example `'/images/jessica.jpg'`.
+
+FAQ answers are not published yet. Keep `faqs` empty until real questions are written. The `FaqSection` component is ready to render once that list has items.
 
 ## Brand assets
 
@@ -67,7 +99,7 @@ cp .env.example .env
 | Variable | Purpose |
 | --- | --- |
 | `SITE_URL` | Canonical origin for sitemap, canonical links, and Open Graph URLs. Falls back to `https://asterandivorytravel.com`. |
-| `PUBLIC_FORMSPREE_ENDPOINT` | Formspree form URL, for example `https://formspree.io/f/xxxxxxxx`. |
+| `PUBLIC_FORMSPREE_ENDPOINT` | Formspree form URL, for example `https://formspree.io/f/xxxxxxxx`. Used by the built-in inquiry form while the Tern form link is empty. |
 | `PUBLIC_TURNSTILE_SITE_KEY` | Public Cloudflare Turnstile site key. The widget and script render only when this is set. |
 
 `PUBLIC_` values are included in the static build and are visible in the browser. Keep Formspree and Turnstile **secret** keys out of this repository.
@@ -76,12 +108,14 @@ If `SITE_URL` changes, also update the sitemap URL in `public/robots.txt`.
 
 ## Formspree and Cloudflare Turnstile
 
+The built-in inquiry form is the fallback until `links.ternInquiryUrl` is set.
+
 1. Create a form at [Formspree](https://formspree.io/) and copy the form endpoint.
 2. Set `PUBLIC_FORMSPREE_ENDPOINT` locally in `.env` and later in Cloudflare Pages environment variables.
 3. Optional: create a Turnstile widget in the Cloudflare dashboard, add `localhost` and the eventual domain, and set `PUBLIC_TURNSTILE_SITE_KEY`.
 4. In the Formspree form settings, enable CAPTCHA, choose Cloudflare Turnstile, and paste the Turnstile **secret** key there.
 
-Until `PUBLIC_FORMSPREE_ENDPOINT` is set, the inquire page shows a notice and does not submit anywhere. A hidden `_gotcha` honeypot field is included for basic spam protection. Visitors can also email `jess@asterandivorytravel.com` directly.
+Until `PUBLIC_FORMSPREE_ENDPOINT` is set, the inquire page shows email and phone and does not submit anywhere. A hidden `_gotcha` honeypot field is included for basic spam protection. Visitors can also email `jess@asterandivorytravel.com` or call `(937) 272-5173`.
 
 Successful Formspree submissions redirect to `/thank-you/`.
 
@@ -118,8 +152,14 @@ Workers static assets serve the built files from `dist/`. No CLI flags or SSR ad
 ## Editing content
 
 - Page copy: `src/pages/`
-- Brand name, email, specialties, process steps, and navigation: `src/site.ts`
+- Brand name, contact, upcoming links, specialties, process steps, photo slots, and colors: `src/data/site.ts`
 - Colors, type, and layout: `src/styles/global.css`
 - Site-wide title pattern and metadata: `src/layouts/Layout.astro`
 
 After content edits, run `npm run build` to confirm the static output still succeeds.
+
+## Seller of Travel
+
+The footer lists these registrations:
+
+`CA: 2130335-70 | WA: 604118560 | FL: ST41147 | HI: TAR-7575-0`

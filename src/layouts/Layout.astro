@@ -1,7 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { logo, siteName, siteShortName } from '../site';
+import { logo, siteName, siteShortName } from '../data/site';
 import '../styles/global.css';
 
 interface Props {
@@ -20,7 +20,7 @@ const {
 
 const pageTitle =
   title === siteName || title === siteShortName
-    ? `${siteName} · Bespoke travel planning`
+    ? `${siteName} · Caribbean getaways for couples`
     : `${title} · ${siteName}`;
 const pathname = Astro.url.pathname.endsWith('/')
   ? Astro.url.pathname
