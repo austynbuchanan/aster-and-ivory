@@ -1,4 +1,6 @@
 ---
+import { email, phoneDisplay, phoneHref } from '../data/site';
+
 const formspreeEndpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT?.trim() ?? '';
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? '';
 const isConfigured = formspreeEndpoint.length > 0;
@@ -10,9 +12,9 @@ const isDev = import.meta.env.DEV;
   !isConfigured && (
     <div class="notice" role="status">
       <p>
-        This inquiry form is not connected yet. Add <code>PUBLIC_FORMSPREE_ENDPOINT</code> to your
-        environment (see <code>.env.example</code>) before sharing the site. Until then, submissions
-        stay on this page so nothing is sent by accident.
+        The online form is not connected yet. Email{' '}
+        <a href={`mailto:${email}`}>{email}</a>
+        {' '}or call <a href={phoneHref}>{phoneDisplay}</a> and I will follow up.
       </p>
     </div>
   )
@@ -79,12 +81,24 @@ const isDev = import.meta.env.DEV;
   </div>
 
   <div class="field">
-    <label for="destination">Destination or ideas</label>
+    <label for="occasion">Occasion</label>
+    <select id="occasion" name="occasion" required>
+      <option value="">Select one</option>
+      <option value="Honeymoon">Honeymoon</option>
+      <option value="Milestone">Milestone</option>
+      <option value="Relax and reconnect">Relax and reconnect</option>
+      <option value="Small group">Small group</option>
+      <option value="Something else">Something else</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="destination">Resort ideas or islands</label>
     <input
       id="destination"
       name="destination"
       type="text"
-      placeholder="Italy in spring, a quiet beach week, a family reunion…"
+      placeholder="Sandals in Saint Lucia, a Jamaica honeymoon, open to suggestions…"
       required
     />
   </div>
@@ -101,24 +115,11 @@ const isDev = import.meta.env.DEV;
   </div>
 
   <div class="field">
-    <label for="budget">Approximate budget range</label>
-    <select id="budget" name="budget" required>
-      <option value="">Select a range</option>
-      <option value="Under $5,000">Under $5,000</option>
-      <option value="$5,000–$10,000">$5,000–$10,000</option>
-      <option value="$10,000–$20,000">$10,000–$20,000</option>
-      <option value="$20,000–$40,000">$20,000–$40,000</option>
-      <option value="$40,000+">$40,000+</option>
-      <option value="Prefer to discuss">Prefer to discuss</option>
-    </select>
-  </div>
-
-  <div class="field">
     <label for="notes">Trip notes</label>
     <textarea
       id="notes"
       name="notes"
-      placeholder="Occasion, pace, hotel style, mobility needs, or anything else that would help."
+      placeholder="Who is traveling, the pace you want, room preferences, or anything else that would help."
     ></textarea>
   </div>
 
@@ -133,8 +134,7 @@ const isDev = import.meta.env.DEV;
     {
       !isConfigured && (
         <p class="notice">
-          JavaScript is off and the form is not connected yet. Configure PUBLIC_FORMSPREE_ENDPOINT
-          before publishing the inquiry page.
+          JavaScript is off and the form is not connected yet. Please email {email} or call {phoneDisplay}.
         </p>
       )
     }
@@ -142,7 +142,7 @@ const isDev = import.meta.env.DEV;
 
   <button class="button" type="submit">Send inquiry</button>
   <p class="fine-print">
-    Share as much as you like. Aster & Ivory will follow up with next steps for a planning conversation.
+    Share as much as you like. I will follow up with next steps for a discovery call.
   </p>
 </form>
 
@@ -160,7 +160,7 @@ const isDev = import.meta.env.DEV;
       status.hidden = false;
       status.tabIndex = -1;
       status.textContent =
-        'The inquiry form is not connected yet. Configure PUBLIC_FORMSPREE_ENDPOINT to send messages through Formspree.';
+        'The inquiry form is not connected yet. Please email jess@asterandivorytravel.com or call (937) 272-5173.';
       status.focus();
     });
   }

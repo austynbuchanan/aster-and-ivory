@@ -1,6 +1,15 @@
 ---
 import Logo from './Logo.astro';
-import { advisorName, contactEmail, navItems, siteName, siteShortName } from '../site';
+import {
+  email,
+  hasFacebook,
+  links,
+  navItems,
+  phoneDisplay,
+  phoneHref,
+  sellerOfTravelLine,
+  siteName,
+} from '../data/site';
 ---
 
 <footer class="site-footer">
@@ -9,15 +18,30 @@ import { advisorName, contactEmail, navItems, siteName, siteShortName } from '..
       <Logo size="footer" decorative />
       <div>
         <p><strong>{siteName}</strong></p>
-        <p>Bespoke travel planning with {advisorName}.</p>
+        <p>Luxury, all-inclusive Caribbean getaways for busy couples.</p>
         <p>
-          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          <a href={`mailto:${email}`}>{email}</a>
         </p>
+        <p>
+          <a href={phoneHref}>{phoneDisplay}</a>
+        </p>
+        {
+          hasFacebook && (
+            <p>
+              <a href={links.facebookUrl} rel="noopener noreferrer">Facebook</a>
+            </p>
+          )
+        }
       </div>
     </div>
     <nav class="footer-nav" aria-label="Footer">
       {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
-      <a href={`mailto:${contactEmail}`}>Email {siteShortName}</a>
+      <a href={links.discoveryCallUrl}>Book a Discovery Call</a>
     </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>
+      Seller of Travel: {sellerOfTravelLine}
+    </p>
   </div>
 </footer>

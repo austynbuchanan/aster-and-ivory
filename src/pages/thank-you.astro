@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { email, links, phoneDisplay, phoneHref } from '../data/site';
 ---
 
 <Layout
@@ -11,12 +12,15 @@ import Layout from '../layouts/Layout.astro';
     <p class="eyebrow">Inquiry received</p>
     <h1>Thank you for writing.</h1>
     <p>
-      Your notes are on their way. Aster & Ivory will follow up with next steps for a planning
-      conversation.
+      Your notes are on their way. I will follow up with next steps for a discovery call.
+    </p>
+    <p>
+      If you need to reach me sooner, email <a href={`mailto:${email}`}>{email}</a> or call{' '}
+      <a href={phoneHref}>{phoneDisplay}</a>.
     </p>
     <div class="hero-actions">
       <a class="button" href="/">Return home</a>
-      <a class="button button-secondary" href="/specialties/">Browse specialties</a>
+      <a class="button button-secondary" href={links.discoveryCallUrl}>Book a Discovery Call</a>
     </div>
   </section>
 </Layout>

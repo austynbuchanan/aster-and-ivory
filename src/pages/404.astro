@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { email, links, phoneDisplay, phoneHref } from '../data/site';
 ---
 
 <Layout
@@ -9,11 +10,15 @@ import Layout from '../layouts/Layout.astro';
 >
   <section class="page-hero wrap">
     <p class="eyebrow">404</p>
-    <h1>This page is not on the itinerary.</h1>
-    <p>The link may be outdated, or the page may have moved. The main sections are still close by.</p>
+    <h1>This page is not on the site.</h1>
+    <p>
+      The link may be outdated, or the page may have moved. You can return home, browse specialties,
+      or reach me at <a href={`mailto:${email}`}>{email}</a> or{' '}
+      <a href={phoneHref}>{phoneDisplay}</a>.
+    </p>
     <div class="hero-actions">
       <a class="button" href="/">Return home</a>
-      <a class="button button-secondary" href="/inquire/">Start an inquiry</a>
+      <a class="button button-secondary" href={links.discoveryCallUrl}>Book a Discovery Call</a>
     </div>
   </section>
 </Layout>

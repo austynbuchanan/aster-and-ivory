@@ -1,0 +1,26 @@
+---
+/**
+ * FAQ scaffold. Render this component only after `faqs` in src/data/site.ts
+ * contains real questions and answers. Do not show empty or invented Q&As.
+ */
+import { faqs } from '../data/site';
+---
+
+{
+  faqs.length > 0 && (
+    <section class="section wrap" id="faq" aria-labelledby="faq-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-heading">A few things couples often ask</h2>
+      </div>
+      <div class="faq-list">
+        {faqs.map((item) => (
+          <details class="faq-item">
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  )
+}

@@ -1,59 +1,72 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { processSteps, specialties } from '../site';
+import PhotoFrame from '../components/PhotoFrame.astro';
+import PlanningSteps from '../components/PlanningSteps.astro';
+import InvestmentSection from '../components/InvestmentSection.astro';
+import { links, sandalsSpecialty, specialties } from '../data/site';
 ---
 
 <Layout
-  title="Trip specialties & process"
-  description="Explore Aster & Ivory Travel Company trip specialties and the four-step planning process, from discovery through travel."
+  title="Trip specialties"
+  description="Honeymoons, milestones, reconnecting getaways, and small group travel across the Caribbean, with a specialty in Sandals Resorts."
 >
   <section class="page-hero wrap">
-    <p class="eyebrow">Specialties & process</p>
-    <h1>The kinds of trips we love to plan.</h1>
+    <p class="eyebrow">Specialties</p>
+    <h1>Caribbean trips planned around the occasion.</h1>
     <p>
-      Placeholder specialties for the pilot site. Each card can be rewritten with real destinations,
-      sample itineraries, or the trips Jess most wants to be known for.
+      My focus is luxury, all-inclusive Caribbean getaways for busy couples. I also plan small group
+      travel for friends who want meaningful time together.
     </p>
   </section>
 
   <section class="section wrap">
-    <div class="card-grid">
+    <div class="specialty-stack">
       {
         specialties.map((item) => (
-          <article class="card">
-            <h3>{item.title}</h3>
-            <p>{item.detail}</p>
+          <article class="specialty-block" id={item.id}>
+            <PhotoFrame
+              src={item.photo.src}
+              alt={item.photo.alt}
+              label={item.title}
+              variant="wide"
+            />
+            <div>
+              <p class="eyebrow">{item.title}</p>
+              <h2>{item.title}</h2>
+              <p>{item.detail}</p>
+            </div>
           </article>
         ))
       }
     </div>
   </section>
 
-  <section class="section wrap">
-    <div class="section-heading">
-      <p class="eyebrow">Planning process</p>
-      <h2>Discovery, itinerary, booking, travel.</h2>
-      <p>A simple sequence keeps the work clear for both traveler and advisor.</p>
-    </div>
-    <div class="process-grid">
-      {
-        processSteps.map((item) => (
-          <article class="process-card">
-            <span class="step-label">{item.step}</span>
-            <h3>{item.title}</h3>
-            <p>{item.summary}</p>
-          </article>
-        ))
-      }
-    </div>
+  <section class="section wrap" id={sandalsSpecialty.id}>
+    <article class="specialty-block specialty-block-feature">
+      <PhotoFrame
+        src={sandalsSpecialty.photo.src}
+        alt={sandalsSpecialty.photo.alt}
+        label={sandalsSpecialty.title}
+        variant="wide"
+      />
+      <div>
+        <p class="eyebrow">Resort specialty</p>
+        <h2>{sandalsSpecialty.title}</h2>
+        <p>{sandalsSpecialty.summary}</p>
+        <p>{sandalsSpecialty.detail}</p>
+      </div>
+    </article>
   </section>
+
+  <PlanningSteps heading="From first call to the week you travel" />
+  <InvestmentSection />
 
   <section class="wrap">
     <div class="cta-band">
-      <h2>Have a trip in mind?</h2>
-      <p>Send a few notes and Aster & Ivory will follow up with next steps.</p>
+      <h2>Ready to talk through a trip?</h2>
+      <p>The discovery call is the first step. Bring dates, a rough idea, or just the occasion.</p>
       <div class="cta-row">
-        <a class="button" href="/inquire/">Start a trip inquiry</a>
+        <a class="button" href={links.discoveryCallUrl}>Book a Discovery Call</a>
       </div>
     </div>
   </section>

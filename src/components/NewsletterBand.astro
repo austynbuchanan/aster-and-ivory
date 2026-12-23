@@ -1,0 +1,39 @@
+---
+import { email, hasNewsletterAction, links } from '../data/site';
+---
+
+<section class="newsletter-band wrap" aria-labelledby="newsletter-heading">
+  <div class="newsletter-inner">
+    <div>
+      <p class="eyebrow">Notes from Aster &amp; Ivory</p>
+      <h2 id="newsletter-heading">A quiet place for trip ideas</h2>
+      <p>
+        When the email list is ready, this is where you can sign up for resort notes and planning
+        reminders. Until then, write if you would like to be included.
+      </p>
+    </div>
+    {
+      hasNewsletterAction ? (
+        <form class="newsletter-form" method="post" action={links.newsletterActionUrl}>
+          <label class="visually-hidden" for="newsletter-email">Email address</label>
+          <input
+            id="newsletter-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            placeholder="Your email"
+          />
+          <button class="button" type="submit">Join the list</button>
+        </form>
+      ) : (
+        <div class="newsletter-soon">
+          <p>Email signup is coming soon.</p>
+          <a class="button button-secondary" href={`mailto:${email}?subject=Please%20add%20me%20to%20the%20Aster%20%26%20Ivory%20list`}>
+            Email us to join
+          </a>
+        </div>
+      )
+    }
+  </div>
+</section>
