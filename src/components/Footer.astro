@@ -9,7 +9,6 @@ import {
   phoneHref,
   sellerOfTravelLine,
   siteName,
-  siteShortName,
 } from '../data/site';
 ---
 
@@ -43,13 +42,6 @@ import {
   <div class="wrap footer-legal">
     <p>
       Seller of Travel: {sellerOfTravelLine}
-    </p>
-    <p class="footer-contact-line">
-      <span>{siteShortName}</span>
-      <span aria-hidden="true">·</span>
-      <a href={`mailto:${email}`}>{email}</a>
-      <span aria-hidden="true">·</span>
-      <a href={phoneHref}>{phoneDisplay}</a>
     </p>
   </div>
 </footer>
