@@ -69,18 +69,53 @@ export const sellerOfTravelLine = sellerOfTravel
   .join(' | ');
 
 /**
- * Exact brand palette. Reuse these hex values for itineraries, cards, and templates.
- * Use antiqueGoldDeep (#7A5A16) for small gold text so it meets WCAG AA contrast.
+ * Exact brand palette. Reuse these values for itineraries, cards, and templates.
+ * Small gold-toned text uses burnishedGoldDeep (#73592E) or slateOcean for WCAG AA.
+ * Burnished gold stays on rules, borders, icons, and decorative accents.
  */
 export const brandColors = {
-  ivory: '#F7F2EA',
-  travertine: '#EFE7DA',
-  linen: '#E5DAC7',
-  antiqueGold: '#B48A2E',
-  antiqueGoldDeep: '#7A5A16',
-  slateOcean: '#3D5A6C',
-  charcoalNavy: '#1E2B34',
+  slateOcean: { name: 'Slate Ocean', hex: '#2C4251', rgb: '44, 66, 81', cmyk: '46, 19, 0, 68' },
+  burnishedGold: { name: 'Burnished Gold', hex: '#9A7B48', rgb: '154, 123, 72', cmyk: '0, 20, 53, 40' },
+  burnishedGoldDeep: { name: 'Burnished Gold, deep', hex: '#73592E', rgb: '115, 89, 46' },
+  logoIvory: { name: 'Logo Ivory', hex: '#F7F2EA', rgb: '247, 242, 234', cmyk: '0, 2, 5, 3' },
+  logoGold: { name: 'Logo Gold', hex: '#B3892B', rgb: '179, 137, 43', cmyk: '0, 23, 76, 30' },
+  logoInkSlate: { name: 'Logo Ink Slate', hex: '#1E2B34', rgb: '30, 43, 52', cmyk: '42, 17, 0, 80' },
+  paleLimestone: { name: 'Pale Limestone', hex: '#E7E1DB', rgb: '231, 225, 219', cmyk: '0, 3, 5, 9' },
+  warmDriftwood: { name: 'Warm Driftwood', hex: '#DFD8D1', rgb: '223, 216, 209', cmyk: '0, 3, 6, 13' },
+  softTaupeStone: { name: 'Soft Taupe Stone', hex: '#D9D1C9', rgb: '217, 209, 201', cmyk: '0, 4, 7, 15' },
+  oatmealStone: { name: 'Oatmeal Stone', hex: '#EAE4DE', rgb: '234, 228, 222', cmyk: '0, 3, 5, 8' },
 } as const;
+
+export const stonePairings = [
+  {
+    id: 'limestone-driftwood',
+    label: 'Pale Limestone + Warm Driftwood',
+    note: 'Current site default',
+    background: brandColors.paleLimestone.hex,
+    band: brandColors.warmDriftwood.hex,
+  },
+  {
+    id: 'limestone-taupe',
+    label: 'Pale Limestone + Soft Taupe Stone',
+    note: 'Deeper alternating band',
+    background: brandColors.paleLimestone.hex,
+    band: brandColors.softTaupeStone.hex,
+  },
+  {
+    id: 'oatmeal-limestone',
+    label: 'Oatmeal Stone + Pale Limestone',
+    note: 'Lighter stone pairing',
+    background: brandColors.oatmealStone.hex,
+    band: brandColors.paleLimestone.hex,
+  },
+  {
+    id: 'oatmeal-driftwood',
+    label: 'Oatmeal Stone + Warm Driftwood',
+    note: 'Soft oatmeal pairing',
+    background: brandColors.oatmealStone.hex,
+    band: brandColors.warmDriftwood.hex,
+  },
+] as const;
 
 export const logo = {
   alt: 'Aster & Ivory Travel Company logo',

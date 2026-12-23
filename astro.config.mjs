@@ -19,7 +19,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         const path = new URL(page).pathname;
-        return !path.includes('/thank-you') && !path.includes('/404');
+        return !path.includes('/thank-you') && !path.includes('/404') && !path.includes('/palette');
       },
     }),
   ],
