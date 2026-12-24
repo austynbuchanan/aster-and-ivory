@@ -81,6 +81,20 @@ const swatches = [
             data-card={pairing.card}
             data-border={pairing.border}
             data-band-label={pairing.label.includes(' + ') ? pairing.label.split(' + ')[1] : 'Lagoon Mist'}
+            data-card-copy={
+              pairing.id === 'caribbean-sea-mist'
+                ? 'Coastal cream surfaces sit on the sea-mist canvas. Headings and the primary button use Slate Ocean. Body text uses Logo Ink Slate.'
+                : pairing.id === 'ivory-linen'
+                  ? 'Card Cream surfaces sit on the ivory canvas. Headings and the primary button use Slate Ocean. Body text uses Logo Ink Slate.'
+                  : 'Card Cream surfaces sit on the selected stone canvas. Headings and the primary button use Slate Ocean. Body text uses Logo Ink Slate.'
+            }
+            data-band-copy={
+              pairing.id === 'caribbean-sea-mist'
+                ? 'This band shows how a pale lagoon tint separates sections while the page stays unmistakably light Caribbean blue.'
+                : pairing.id === 'ivory-linen'
+                  ? 'This band shows how a soft ivory-linen tint separates sections while the page stays unmistakably ivory.'
+                  : 'This band shows how the selected stone tint separates sections while the page stays calm and editorial.'
+            }
             aria-pressed={index === 0 ? 'true' : 'false'}
           >
             {pairing.label}
@@ -100,7 +114,7 @@ const swatches = [
         <article class="pairing-sample-card">
           <p class="eyebrow">Sample card</p>
           <h3>Caribbean getaways for couples</h3>
-          <p>
+          <p data-card-copy>
             Coastal cream surfaces sit on the sea-mist canvas. Headings and the primary button use
             Slate Ocean. Body text uses Logo Ink Slate.
           </p>
@@ -113,7 +127,7 @@ const swatches = [
         <article class="pairing-sample-card">
           <p class="eyebrow">Alternating band</p>
           <h3 data-band-heading>Lagoon Mist band</h3>
-          <p>
+          <p data-band-copy>
             This band shows how a pale lagoon tint separates sections while the page stays
             unmistakably light Caribbean blue.
           </p>
@@ -127,6 +141,8 @@ const swatches = [
   const preview = document.querySelector('[data-pairing-preview]');
   const note = document.querySelector('[data-pairing-note]');
   const bandHeading = document.querySelector('[data-band-heading]');
+  const cardCopy = document.querySelector('p[data-card-copy]');
+  const bandCopy = document.querySelector('p[data-band-copy]');
   const buttons = document.querySelectorAll('[data-pairing]');
 
   buttons.forEach((button) => {
@@ -167,6 +183,14 @@ const swatches = [
 
       if (bandHeading instanceof HTMLElement) {
         bandHeading.textContent = `${button.dataset.bandLabel ?? 'Selected'} band`;
+      }
+
+      if (cardCopy instanceof HTMLElement && button.dataset.cardCopy) {
+        cardCopy.textContent = button.dataset.cardCopy;
+      }
+
+      if (bandCopy instanceof HTMLElement && button.dataset.bandCopy) {
+        bandCopy.textContent = button.dataset.bandCopy;
       }
     });
   });
