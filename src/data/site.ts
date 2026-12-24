@@ -70,6 +70,7 @@ export const sellerOfTravelLine = sellerOfTravel
 
 /**
  * Exact brand palette. Reuse these values for itineraries, cards, and templates.
+ * This test branch uses the Light Blue Caribbean surfaces below for the live site.
  * Small gold-toned text uses burnishedGoldDeep (#73592E) or slateOcean for WCAG AA.
  * Burnished gold stays on rules, borders, icons, and decorative accents.
  */
@@ -87,15 +88,32 @@ export const brandColors = {
   ivoryLinen: { name: 'Ivory Linen', hex: '#F0E8DC', rgb: '240, 232, 220', cmyk: '0, 3, 8, 6' },
   cardCream: { name: 'Card Cream', hex: '#FCF9F4', rgb: '252, 249, 244', cmyk: '0, 1, 3, 1' },
   ivorySand: { name: 'Ivory Sand', hex: '#E5DCCE', rgb: '229, 220, 206', cmyk: '0, 4, 10, 10' },
+  seaMist: { name: 'Caribbean Sea Mist', hex: '#EAF3F7', rgb: '234, 243, 247', cmyk: '5, 2, 0, 3' },
+  lagoonMist: { name: 'Lagoon Mist', hex: '#DCEBF2', rgb: '220, 235, 242', cmyk: '9, 3, 0, 5' },
+  coastalSky: { name: 'Coastal Sky White', hex: '#F4F9FC', rgb: '244, 249, 252', cmyk: '3, 1, 0, 1' },
+  coastalCream: { name: 'Coastal Cream', hex: '#F9FCFD', rgb: '249, 252, 253', cmyk: '2, 0, 0, 1' },
+  seaGlassHeader: { name: 'Sea Glass Header', hex: '#C8DDE7', rgb: '200, 221, 231', cmyk: '13, 4, 0, 9' },
+  seaGlass: { name: 'Sea Glass', hex: '#C9DEE8', rgb: '201, 222, 232', cmyk: '13, 4, 0, 9' },
 } as const;
 
 export const stonePairings = [
   {
+    id: 'caribbean-sea-mist',
+    label: 'Light Blue Caribbean',
+    note: 'Current site default on this test branch',
+    background: brandColors.seaMist.hex,
+    band: brandColors.lagoonMist.hex,
+    card: brandColors.coastalCream.hex,
+    border: brandColors.seaGlass.hex,
+  },
+  {
     id: 'ivory-linen',
     label: 'Logo Ivory + Ivory Linen',
-    note: 'Current site default',
+    note: 'Ivory comparison',
     background: brandColors.logoIvory.hex,
     band: brandColors.ivoryLinen.hex,
+    card: brandColors.cardCream.hex,
+    border: brandColors.ivorySand.hex,
   },
   {
     id: 'limestone-driftwood',
@@ -103,6 +121,8 @@ export const stonePairings = [
     note: 'Stone comparison',
     background: brandColors.paleLimestone.hex,
     band: brandColors.warmDriftwood.hex,
+    card: brandColors.cardCream.hex,
+    border: brandColors.ivorySand.hex,
   },
   {
     id: 'limestone-taupe',
@@ -110,6 +130,8 @@ export const stonePairings = [
     note: 'Deeper alternating band',
     background: brandColors.paleLimestone.hex,
     band: brandColors.softTaupeStone.hex,
+    card: brandColors.cardCream.hex,
+    border: brandColors.ivorySand.hex,
   },
   {
     id: 'oatmeal-limestone',
@@ -117,6 +139,8 @@ export const stonePairings = [
     note: 'Lighter stone pairing',
     background: brandColors.oatmealStone.hex,
     band: brandColors.paleLimestone.hex,
+    card: brandColors.cardCream.hex,
+    border: brandColors.ivorySand.hex,
   },
   {
     id: 'oatmeal-driftwood',
@@ -124,6 +148,8 @@ export const stonePairings = [
     note: 'Soft oatmeal pairing',
     background: brandColors.oatmealStone.hex,
     band: brandColors.warmDriftwood.hex,
+    card: brandColors.cardCream.hex,
+    border: brandColors.ivorySand.hex,
   },
 ] as const;
 

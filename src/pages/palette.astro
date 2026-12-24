@@ -8,6 +8,12 @@ const swatches = [
   brandColors.logoIvory,
   brandColors.logoGold,
   brandColors.logoInkSlate,
+  brandColors.seaMist,
+  brandColors.lagoonMist,
+  brandColors.coastalSky,
+  brandColors.coastalCream,
+  brandColors.seaGlassHeader,
+  brandColors.seaGlass,
   brandColors.ivoryLinen,
   brandColors.cardCream,
   brandColors.ivorySand,
@@ -20,16 +26,16 @@ const swatches = [
 
 <Layout
   title="Palette comparison"
-  description="Internal Aster & Ivory color palette and stone pairing comparison."
+  description="Internal Aster & Ivory color palette and Light Blue Caribbean pairing comparison."
   noindex={true}
 >
   <section class="page-hero wrap">
     <p class="eyebrow">Internal review</p>
-    <h1>Brand palette and ivory pairings</h1>
+    <h1>Brand palette and Caribbean pairings</h1>
     <p>
-      This page is for comparing Jessica’s color tokens on a desktop monitor. The ivory-led theme is
-      the current default. Stone pairings remain available for comparison. It is not linked in the
-      main navigation.
+      This page is for comparing Jessica’s color tokens on a desktop monitor. The Light Blue
+      Caribbean theme is the current default on this test branch. Ivory and stone pairings remain
+      available for comparison. It is not linked in the main navigation.
     </p>
   </section>
 
@@ -56,14 +62,14 @@ const swatches = [
   <section class="section wrap">
     <div class="section-heading">
       <p class="eyebrow">Live preview</p>
-      <h2>Ivory and stone pairings</h2>
+      <h2>Caribbean, ivory, and stone pairings</h2>
       <p>
-        Choose a pairing to preview Card Cream surfaces, Slate Ocean headings and buttons, Burnished
-        Gold accents, and Ink Slate body text. Logo Ivory with Ivory Linen is the recommended
-        default.
+        Choose a pairing to preview elevated card surfaces, Slate Ocean headings and buttons,
+        Burnished Gold accents, and Ink Slate body text. Light Blue Caribbean is the recommended
+        default on this test branch.
       </p>
     </div>
-    <div class="pairing-controls" role="group" aria-label="Stone pairing options">
+    <div class="pairing-controls" role="group" aria-label="Background pairing options">
       {
         stonePairings.map((pairing, index) => (
           <button
@@ -72,7 +78,9 @@ const swatches = [
             data-pairing={pairing.id}
             data-background={pairing.background}
             data-band={pairing.band}
-            data-band-label={pairing.label.split(' + ')[1]}
+            data-card={pairing.card}
+            data-border={pairing.border}
+            data-band-label={pairing.label.includes(' + ') ? pairing.label.split(' + ')[1] : 'Lagoon Mist'}
             aria-pressed={index === 0 ? 'true' : 'false'}
           >
             {pairing.label}
@@ -81,20 +89,20 @@ const swatches = [
       }
     </div>
     <p class="pairing-note" data-pairing-note>
-      Current site default: Logo Ivory background with Ivory Linen bands.
+      Current site default: Light Blue Caribbean sea-mist background with lagoon-mist bands.
     </p>
     <div
       class="pairing-preview"
       data-pairing-preview
-      style={`--preview-bg:${stonePairings[0].background}; --preview-band:${stonePairings[0].band};`}
+      style={`--preview-bg:${stonePairings[0].background}; --preview-band:${stonePairings[0].band}; --preview-card:${stonePairings[0].card}; --preview-border:${stonePairings[0].border};`}
     >
       <div class="pairing-preview-main">
         <article class="pairing-sample-card">
           <p class="eyebrow">Sample card</p>
           <h3>Caribbean getaways for couples</h3>
           <p>
-            Card Cream surfaces sit on the ivory canvas. Headings and the primary button use Slate
-            Ocean. Body text uses Logo Ink Slate.
+            Coastal cream surfaces sit on the sea-mist canvas. Headings and the primary button use
+            Slate Ocean. Body text uses Logo Ink Slate.
           </p>
           <div class="hero-actions">
             <a class="button" href="/inquire/#discovery-call">Book a Discovery Call</a>
@@ -104,10 +112,10 @@ const swatches = [
       <div class="pairing-preview-band">
         <article class="pairing-sample-card">
           <p class="eyebrow">Alternating band</p>
-          <h3 data-band-heading>Ivory Linen band</h3>
+          <h3 data-band-heading>Lagoon Mist band</h3>
           <p>
-            This band shows how a soft ivory-linen tint separates sections while the page stays
-            unmistakably ivory.
+            This band shows how a pale lagoon tint separates sections while the page stays
+            unmistakably light Caribbean blue.
           </p>
         </article>
       </div>
@@ -129,12 +137,20 @@ const swatches = [
     button.addEventListener('click', () => {
       const background = button.dataset.background;
       const band = button.dataset.band;
+      const card = button.dataset.card;
+      const border = button.dataset.border;
       if (!background || !band) {
         return;
       }
 
       preview.style.setProperty('--preview-bg', background);
       preview.style.setProperty('--preview-band', band);
+      if (card) {
+        preview.style.setProperty('--preview-card', card);
+      }
+      if (border) {
+        preview.style.setProperty('--preview-border', border);
+      }
 
       buttons.forEach((item) => {
         if (!(item instanceof HTMLButtonElement)) {

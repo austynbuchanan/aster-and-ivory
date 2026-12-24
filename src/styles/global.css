@@ -12,24 +12,35 @@
   --ivory-linen: #f0e8dc;
   --card-cream: #fcf9f4;
   --ivory-sand: #e5dcce;
+  --sea-mist: #eaf3f7;
+  --lagoon-mist: #dcebf2;
+  --coastal-sky: #f4f9fc;
+  --coastal-cream: #f9fcfd;
+  --sea-glass: #c9dee8;
+  --sea-glass-header: #c8dde7;
   --hairline: rgba(154, 123, 72, 0.22);
-  --ivory: var(--logo-ivory);
-  --paper: var(--card-cream);
-  --travertine: var(--ivory-linen);
-  --linen: var(--ivory-sand);
-  --cream: var(--card-cream);
+  --ivory: var(--coastal-sky);
+  --paper: var(--coastal-cream);
+  --travertine: var(--lagoon-mist);
+  --linen: var(--sea-glass);
+  --cream: var(--coastal-cream);
   --ink: var(--logo-ink-slate);
   --muted: var(--slate-ocean);
   --slate: var(--slate-ocean);
-  --line: var(--ivory-sand);
+  --line: var(--sea-glass);
   --gold: var(--burnished-gold);
   --gold-deep: var(--burnished-gold-deep);
   --gold-soft: var(--burnished-gold);
   --navy: var(--slate-ocean);
   --navy-deep: var(--logo-ink-slate);
-  --white: var(--logo-ivory);
+  --white: var(--coastal-cream);
+  --on-dark: var(--coastal-sky);
   --danger: #8a3d32;
-  --shadow: 0 18px 40px rgba(44, 66, 81, 0.08);
+  --shadow: 0 16px 36px rgba(44, 66, 81, 0.1), 0 1px 0 rgba(255, 255, 255, 0.7);
+  --logo-seal-shadow:
+    0 10px 24px rgba(44, 66, 81, 0.14),
+    0 0 0 1px rgba(200, 221, 231, 0.95),
+    0 1px 0 rgba(255, 255, 255, 0.72);
   --serif: "Cinzel", "Palatino Linotype", Palatino, "Times New Roman", serif;
   --sans: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
   --measure: 82.5rem;
@@ -50,7 +61,7 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
-  background: var(--logo-ivory);
+  background: var(--sea-mist);
   font-family: var(--sans);
   font-weight: 400;
   line-height: 1.65;
@@ -124,8 +135,8 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 1px solid var(--hairline);
-  background: rgba(247, 242, 234, 0.94);
+  border-bottom: 1px solid var(--sea-glass-header);
+  background: rgba(244, 249, 252, 0.94);
   backdrop-filter: blur(12px);
 }
 
@@ -148,6 +159,27 @@ a:hover {
 .brand-logo img {
   width: 100%;
   height: auto;
+  border-radius: 50%;
+  box-shadow: var(--logo-seal-shadow);
+}
+
+.brand-logo-header img {
+  box-shadow:
+    0 4px 12px rgba(44, 66, 81, 0.12),
+    0 0 0 1px rgba(200, 221, 231, 0.95);
+}
+
+.brand-logo-hero img {
+  box-shadow:
+    0 16px 34px rgba(44, 66, 81, 0.16),
+    0 0 0 1px rgba(200, 221, 231, 0.98),
+    0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.brand-logo-footer img {
+  box-shadow:
+    0 8px 18px rgba(15, 24, 30, 0.28),
+    0 0 0 1px rgba(244, 249, 252, 0.28);
 }
 
 .brand-logo-header {
@@ -197,7 +229,7 @@ a:hover {
   right: 0;
   top: 100%;
   padding: 0.75rem var(--gutter) 1.25rem;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--sea-glass-header);
   background: var(--paper);
 }
 
@@ -429,7 +461,7 @@ h3 {
 }
 
 .band {
-  background: var(--ivory-linen);
+  background: var(--lagoon-mist);
 }
 
 .section-heading {
@@ -451,8 +483,8 @@ h3 {
 .category-tile,
 .specialty-block,
 .newsletter-inner {
-  border: 1px solid var(--ivory-sand);
-  background: var(--card-cream);
+  border: 1px solid var(--sea-glass);
+  background: var(--coastal-cream);
   box-shadow: var(--shadow);
 }
 
@@ -531,8 +563,8 @@ h3 {
 
 .photo-frame {
   margin: 0;
-  border: 1px solid var(--ivory-sand);
-  background: var(--card-cream);
+  border: 1px solid var(--sea-glass);
+  background: var(--coastal-cream);
 }
 
 .photo-frame img {
@@ -548,7 +580,7 @@ h3 {
   min-height: 12.5rem;
   padding: 1.5rem;
   background:
-    linear-gradient(180deg, rgba(252, 249, 244, 0.55), rgba(240, 232, 220, 0.7)),
+    linear-gradient(180deg, rgba(249, 252, 253, 0.72), rgba(220, 235, 242, 0.78)),
     repeating-linear-gradient(
       90deg,
       transparent,
@@ -556,7 +588,7 @@ h3 {
       rgba(154, 123, 72, 0.08) 18px,
       rgba(154, 123, 72, 0.08) 19px
     ),
-    var(--ivory-linen);
+    var(--lagoon-mist);
   color: var(--gold-deep);
 }
 
@@ -704,11 +736,11 @@ h3 {
 
 .cta-band h2,
 .cta-band h3 {
-  color: var(--logo-ivory);
+  color: var(--on-dark);
 }
 
 .cta-band .eyebrow {
-  color: var(--logo-ivory);
+  color: var(--on-dark);
 }
 
 .cta-band p {
@@ -731,7 +763,7 @@ h3 {
   border-top: 1px solid var(--burnished-gold);
   padding: 2rem 0 2.4rem;
   background: var(--slate-ocean);
-  color: var(--logo-ivory);
+  color: var(--on-dark);
 }
 
 .footer-inner {
@@ -755,18 +787,18 @@ h3 {
 .footer-nav a,
 .footer-legal p,
 .site-footer strong {
-  color: var(--logo-ivory);
+  color: var(--on-dark);
 }
 
 .footer-inner a,
 .footer-legal a,
 .footer-nav a:hover {
-  color: var(--logo-ivory);
+  color: var(--on-dark);
 }
 
 .footer-nav a:hover,
 .footer-inner a:hover {
-  color: var(--oatmeal-stone);
+  color: var(--sea-mist);
 }
 
 .footer-nav {
@@ -852,7 +884,7 @@ h3 {
 .form-status {
   padding: 0.9rem 1rem;
   border: 1px solid var(--hairline);
-  background: var(--ivory-linen);
+  background: var(--lagoon-mist);
   color: var(--ink);
 }
 
@@ -969,8 +1001,8 @@ h3 {
 
 .swatch-card {
   padding: 1rem;
-  border: 1px solid var(--ivory-sand);
-  background: var(--card-cream);
+  border: 1px solid var(--sea-glass);
+  background: var(--coastal-cream);
 }
 
 .swatch-chip {
@@ -996,7 +1028,7 @@ h3 {
 .pairing-controls button[aria-pressed="true"] {
   background: var(--slate-ocean);
   border-color: var(--slate-ocean);
-  color: var(--logo-ivory);
+  color: var(--on-dark);
 }
 
 .pairing-controls button[aria-pressed="false"] {
@@ -1011,8 +1043,8 @@ h3 {
 
 .pairing-preview {
   overflow: hidden;
-  border: 1px solid var(--ivory-sand);
-  background: var(--preview-bg, var(--logo-ivory));
+  border: 1px solid var(--sea-glass);
+  background: var(--preview-bg, var(--sea-mist));
 }
 
 .pairing-preview-main,
@@ -1021,14 +1053,14 @@ h3 {
 }
 
 .pairing-preview-band {
-  background: var(--preview-band, var(--ivory-linen));
+  background: var(--preview-band, var(--lagoon-mist));
 }
 
 .pairing-sample-card {
   max-width: 46rem;
   padding: 1.35rem 1.3rem 1.45rem;
-  border: 1px solid var(--ivory-sand);
-  background: var(--card-cream);
+  border: 1px solid var(--preview-border, var(--sea-glass));
+  background: var(--preview-card, var(--coastal-cream));
   box-shadow: var(--shadow);
 }
 
