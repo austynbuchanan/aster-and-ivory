@@ -1,0 +1,157 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { brandColors, stonePairings } from '../data/site';
+
+const swatches = [
+  brandColors.slateOcean,
+  brandColors.burnishedGold,
+  brandColors.logoIvory,
+  brandColors.logoGold,
+  brandColors.logoInkSlate,
+  brandColors.ivoryLinen,
+  brandColors.cardCream,
+  brandColors.ivorySand,
+  brandColors.paleLimestone,
+  brandColors.warmDriftwood,
+  brandColors.softTaupeStone,
+  brandColors.oatmealStone,
+];
+---
+
+<Layout
+  title="Palette comparison"
+  description="Internal Aster & Ivory color palette and stone pairing comparison."
+  noindex={true}
+>
+  <section class="page-hero wrap">
+    <p class="eyebrow">Internal review</p>
+    <h1>Brand palette and ivory pairings</h1>
+    <p>
+      This page is for comparing Jessica’s color tokens on a desktop monitor. The ivory-led theme is
+      the current default. Stone pairings remain available for comparison. It is not linked in the
+      main navigation.
+    </p>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-heading">
+      <p class="eyebrow">Tokens</p>
+      <h2>Hex, RGB, and CMYK</h2>
+    </div>
+    <div class="swatch-grid">
+      {
+        swatches.map((swatch) => (
+          <article class="swatch-card">
+            <div class="swatch-chip" style={`background:${swatch.hex}`}></div>
+            <h3>{swatch.name}</h3>
+            <p>Hex {swatch.hex}</p>
+            <p>RGB {swatch.rgb}</p>
+            {swatch.cmyk && <p>CMYK {swatch.cmyk}</p>}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-heading">
+      <p class="eyebrow">Live preview</p>
+      <h2>Ivory and stone pairings</h2>
+      <p>
+        Choose a pairing to preview Card Cream surfaces, Slate Ocean headings and buttons, Burnished
+        Gold accents, and Ink Slate body text. Logo Ivory with Ivory Linen is the recommended
+        default.
+      </p>
+    </div>
+    <div class="pairing-controls" role="group" aria-label="Stone pairing options">
+      {
+        stonePairings.map((pairing, index) => (
+          <button
+            class:list={['button', index === 0 ? '' : 'button-secondary']}
+            type="button"
+            data-pairing={pairing.id}
+            data-background={pairing.background}
+            data-band={pairing.band}
+            data-band-label={pairing.label.split(' + ')[1]}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          >
+            {pairing.label}
+          </button>
+        ))
+      }
+    </div>
+    <p class="pairing-note" data-pairing-note>
+      Current site default: Logo Ivory background with Ivory Linen bands.
+    </p>
+    <div
+      class="pairing-preview"
+      data-pairing-preview
+      style={`--preview-bg:${stonePairings[0].background}; --preview-band:${stonePairings[0].band};`}
+    >
+      <div class="pairing-preview-main">
+        <article class="pairing-sample-card">
+          <p class="eyebrow">Sample card</p>
+          <h3>Caribbean getaways for couples</h3>
+          <p>
+            Card Cream surfaces sit on the ivory canvas. Headings and the primary button use Slate
+            Ocean. Body text uses Logo Ink Slate.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="/inquire/#discovery-call">Book a Discovery Call</a>
+          </div>
+        </article>
+      </div>
+      <div class="pairing-preview-band">
+        <article class="pairing-sample-card">
+          <p class="eyebrow">Alternating band</p>
+          <h3 data-band-heading>Ivory Linen band</h3>
+          <p>
+            This band shows how a soft ivory-linen tint separates sections while the page stays
+            unmistakably ivory.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const preview = document.querySelector('[data-pairing-preview]');
+  const note = document.querySelector('[data-pairing-note]');
+  const bandHeading = document.querySelector('[data-band-heading]');
+  const buttons = document.querySelectorAll('[data-pairing]');
+
+  buttons.forEach((button) => {
+    if (!(button instanceof HTMLButtonElement) || !(preview instanceof HTMLElement)) {
+      return;
+    }
+
+    button.addEventListener('click', () => {
+      const background = button.dataset.background;
+      const band = button.dataset.band;
+      if (!background || !band) {
+        return;
+      }
+
+      preview.style.setProperty('--preview-bg', background);
+      preview.style.setProperty('--preview-band', band);
+
+      buttons.forEach((item) => {
+        if (!(item instanceof HTMLButtonElement)) {
+          return;
+        }
+        const selected = item === button;
+        item.setAttribute('aria-pressed', String(selected));
+        item.classList.toggle('button-secondary', !selected);
+      });
+
+      if (note instanceof HTMLElement) {
+        note.textContent = `${button.textContent?.trim() ?? 'Selected pairing'} is showing in the preview below.`;
+      }
+
+      if (bandHeading instanceof HTMLElement) {
+        bandHeading.textContent = `${button.dataset.bandLabel ?? 'Selected'} band`;
+      }
+    });
+  });
+</script>
