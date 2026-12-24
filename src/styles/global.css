@@ -9,16 +9,19 @@
   --warm-driftwood: #dfd8d1;
   --soft-taupe-stone: #d9d1c9;
   --oatmeal-stone: #eae4de;
-  --hairline: rgba(154, 123, 72, 0.28);
+  --ivory-linen: #f0e8dc;
+  --card-cream: #fcf9f4;
+  --ivory-sand: #e5dcce;
+  --hairline: rgba(154, 123, 72, 0.22);
   --ivory: var(--logo-ivory);
-  --paper: var(--logo-ivory);
-  --travertine: var(--warm-driftwood);
-  --linen: var(--soft-taupe-stone);
-  --cream: var(--oatmeal-stone);
+  --paper: var(--card-cream);
+  --travertine: var(--ivory-linen);
+  --linen: var(--ivory-sand);
+  --cream: var(--card-cream);
   --ink: var(--logo-ink-slate);
   --muted: var(--slate-ocean);
   --slate: var(--slate-ocean);
-  --line: var(--soft-taupe-stone);
+  --line: var(--ivory-sand);
   --gold: var(--burnished-gold);
   --gold-deep: var(--burnished-gold-deep);
   --gold-soft: var(--burnished-gold);
@@ -47,7 +50,7 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
-  background: var(--pale-limestone);
+  background: var(--logo-ivory);
   font-family: var(--sans);
   font-weight: 400;
   line-height: 1.65;
@@ -426,7 +429,7 @@ h3 {
 }
 
 .band {
-  background: var(--warm-driftwood);
+  background: var(--ivory-linen);
 }
 
 .section-heading {
@@ -448,8 +451,8 @@ h3 {
 .category-tile,
 .specialty-block,
 .newsletter-inner {
-  border: 1px solid var(--soft-taupe-stone);
-  background: var(--logo-ivory);
+  border: 1px solid var(--ivory-sand);
+  background: var(--card-cream);
   box-shadow: var(--shadow);
 }
 
@@ -528,8 +531,8 @@ h3 {
 
 .photo-frame {
   margin: 0;
-  border: 1px solid var(--soft-taupe-stone);
-  background: var(--logo-ivory);
+  border: 1px solid var(--ivory-sand);
+  background: var(--card-cream);
 }
 
 .photo-frame img {
@@ -545,7 +548,7 @@ h3 {
   min-height: 12.5rem;
   padding: 1.5rem;
   background:
-    linear-gradient(180deg, rgba(247, 242, 234, 0.28), rgba(223, 216, 209, 0.55)),
+    linear-gradient(180deg, rgba(252, 249, 244, 0.55), rgba(240, 232, 220, 0.7)),
     repeating-linear-gradient(
       90deg,
       transparent,
@@ -553,7 +556,7 @@ h3 {
       rgba(154, 123, 72, 0.08) 18px,
       rgba(154, 123, 72, 0.08) 19px
     ),
-    var(--oatmeal-stone);
+    var(--ivory-linen);
   color: var(--gold-deep);
 }
 
@@ -849,7 +852,7 @@ h3 {
 .form-status {
   padding: 0.9rem 1rem;
   border: 1px solid var(--hairline);
-  background: var(--oatmeal-stone);
+  background: var(--ivory-linen);
   color: var(--ink);
 }
 
@@ -966,8 +969,8 @@ h3 {
 
 .swatch-card {
   padding: 1rem;
-  border: 1px solid var(--soft-taupe-stone);
-  background: var(--logo-ivory);
+  border: 1px solid var(--ivory-sand);
+  background: var(--card-cream);
 }
 
 .swatch-chip {
@@ -1008,8 +1011,8 @@ h3 {
 
 .pairing-preview {
   overflow: hidden;
-  border: 1px solid var(--soft-taupe-stone);
-  background: var(--preview-bg, var(--pale-limestone));
+  border: 1px solid var(--ivory-sand);
+  background: var(--preview-bg, var(--logo-ivory));
 }
 
 .pairing-preview-main,
@@ -1018,14 +1021,14 @@ h3 {
 }
 
 .pairing-preview-band {
-  background: var(--preview-band, var(--warm-driftwood));
+  background: var(--preview-band, var(--ivory-linen));
 }
 
 .pairing-sample-card {
   max-width: 46rem;
   padding: 1.35rem 1.3rem 1.45rem;
-  border: 1px solid var(--soft-taupe-stone);
-  background: var(--logo-ivory);
+  border: 1px solid var(--ivory-sand);
+  background: var(--card-cream);
   box-shadow: var(--shadow);
 }
 
@@ -1040,6 +1043,12 @@ h3 {
 
   .pairing-controls {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 72rem) {
+  .pairing-controls {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

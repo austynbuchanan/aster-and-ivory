@@ -84,13 +84,23 @@ export const brandColors = {
   warmDriftwood: { name: 'Warm Driftwood', hex: '#DFD8D1', rgb: '223, 216, 209', cmyk: '0, 3, 6, 13' },
   softTaupeStone: { name: 'Soft Taupe Stone', hex: '#D9D1C9', rgb: '217, 209, 201', cmyk: '0, 4, 7, 15' },
   oatmealStone: { name: 'Oatmeal Stone', hex: '#EAE4DE', rgb: '234, 228, 222', cmyk: '0, 3, 5, 8' },
+  ivoryLinen: { name: 'Ivory Linen', hex: '#F0E8DC', rgb: '240, 232, 220', cmyk: '0, 3, 8, 6' },
+  cardCream: { name: 'Card Cream', hex: '#FCF9F4', rgb: '252, 249, 244', cmyk: '0, 1, 3, 1' },
+  ivorySand: { name: 'Ivory Sand', hex: '#E5DCCE', rgb: '229, 220, 206', cmyk: '0, 4, 10, 10' },
 } as const;
 
 export const stonePairings = [
   {
+    id: 'ivory-linen',
+    label: 'Logo Ivory + Ivory Linen',
+    note: 'Current site default',
+    background: brandColors.logoIvory.hex,
+    band: brandColors.ivoryLinen.hex,
+  },
+  {
     id: 'limestone-driftwood',
     label: 'Pale Limestone + Warm Driftwood',
-    note: 'Current site default',
+    note: 'Stone comparison',
     background: brandColors.paleLimestone.hex,
     band: brandColors.warmDriftwood.hex,
   },
