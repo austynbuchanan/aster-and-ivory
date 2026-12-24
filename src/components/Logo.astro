@@ -10,13 +10,13 @@ const { size = 'header', decorative = false } = Astro.props;
 
 const display = {
   header: 72,
-  hero: 240,
+  hero: 384,
   footer: 96,
 }[size];
 
 const sizes = {
   header: '72px',
-  hero: '(max-width: 44rem) 240px, 256px',
+  hero: '(max-width: 44rem) 220px, 384px',
   footer: '96px',
 }[size];
 const loading = size === 'footer' ? 'lazy' : 'eager';

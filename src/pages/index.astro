@@ -32,25 +32,27 @@ import { links, siteName, specialties } from '../data/site';
     </div>
   </section>
 
-  <section class="section wrap" aria-labelledby="specialties-heading">
-    <div class="section-heading">
-      <p class="eyebrow">Trip specialties</p>
-      <h2 id="specialties-heading">Four ways couples come to me</h2>
-      <p>Choose the occasion that fits, or start with a discovery call and we can sort it out together.</p>
-    </div>
-    <div class="tile-grid">
-      {
-        specialties.map((item) => (
-          <a class="category-tile" href={item.href}>
-            <PhotoFrame src={item.photo.src} alt={item.photo.alt} label={item.title} />
-            <div class="category-tile-copy">
-              <h3>{item.title}</h3>
-              <p>{item.summary}</p>
-              <span class="tile-link">See this specialty</span>
-            </div>
-          </a>
-        ))
-      }
+  <section class="band">
+    <div class="section wrap" aria-labelledby="specialties-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Trip specialties</p>
+        <h2 id="specialties-heading">Four ways couples come to me</h2>
+        <p>Choose the occasion that fits, or start with a discovery call and we can sort it out together.</p>
+      </div>
+      <div class="tile-grid">
+        {
+          specialties.map((item) => (
+            <a class="category-tile" href={item.href}>
+              <PhotoFrame src={item.photo.src} alt={item.photo.alt} label={item.title} />
+              <div class="category-tile-copy">
+                <h3>{item.title}</h3>
+                <p>{item.summary}</p>
+                <span class="tile-link">See this specialty</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
     </div>
   </section>
 

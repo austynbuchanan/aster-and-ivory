@@ -69,18 +69,92 @@ export const sellerOfTravelLine = sellerOfTravel
   .join(' | ');
 
 /**
- * Exact brand palette. Reuse these hex values for itineraries, cards, and templates.
- * Use antiqueGoldDeep (#7A5A16) for small gold text so it meets WCAG AA contrast.
+ * Exact brand palette. Reuse these values for itineraries, cards, and templates.
+ * This test branch uses the Light Blue Caribbean surfaces below for the live site.
+ * Small gold-toned text uses burnishedGoldDeep (#73592E) or slateOcean for WCAG AA.
+ * Burnished gold stays on rules, borders, icons, and decorative accents.
  */
 export const brandColors = {
-  ivory: '#F7F2EA',
-  travertine: '#EFE7DA',
-  linen: '#E5DAC7',
-  antiqueGold: '#B48A2E',
-  antiqueGoldDeep: '#7A5A16',
-  slateOcean: '#3D5A6C',
-  charcoalNavy: '#1E2B34',
+  slateOcean: { name: 'Slate Ocean', hex: '#2C4251', rgb: '44, 66, 81', cmyk: '46, 19, 0, 68' },
+  slateNavy: { name: 'Slate Navy', hex: '#3A506B', rgb: '58, 80, 107', cmyk: '46, 25, 0, 58' },
+  harborSlate: { name: 'Harbor Slate', hex: '#566B82', rgb: '86, 107, 130', cmyk: '34, 18, 0, 49' },
+  deepSlate: { name: 'Deep Slate', hex: '#2C3D54', rgb: '44, 61, 84', cmyk: '48, 27, 0, 67' },
+  burnishedGold: { name: 'Burnished Gold', hex: '#9A7B48', rgb: '154, 123, 72', cmyk: '0, 20, 53, 40' },
+  burnishedGoldDeep: { name: 'Burnished Gold, deep', hex: '#73592E', rgb: '115, 89, 46' },
+  logoIvory: { name: 'Logo Ivory', hex: '#F7F2EA', rgb: '247, 242, 234', cmyk: '0, 2, 5, 3' },
+  logoGold: { name: 'Logo Gold', hex: '#B3892B', rgb: '179, 137, 43', cmyk: '0, 23, 76, 30' },
+  logoInkSlate: { name: 'Logo Ink Slate', hex: '#1E2B34', rgb: '30, 43, 52', cmyk: '42, 17, 0, 80' },
+  paleLimestone: { name: 'Pale Limestone', hex: '#E7E1DB', rgb: '231, 225, 219', cmyk: '0, 3, 5, 9' },
+  warmDriftwood: { name: 'Warm Driftwood', hex: '#DFD8D1', rgb: '223, 216, 209', cmyk: '0, 3, 6, 13' },
+  softTaupeStone: { name: 'Soft Taupe Stone', hex: '#D9D1C9', rgb: '217, 209, 201', cmyk: '0, 4, 7, 15' },
+  oatmealStone: { name: 'Oatmeal Stone', hex: '#EAE4DE', rgb: '234, 228, 222', cmyk: '0, 3, 5, 8' },
+  ivoryLinen: { name: 'Ivory Linen', hex: '#F0E8DC', rgb: '240, 232, 220', cmyk: '0, 3, 8, 6' },
+  cardCream: { name: 'Card Cream', hex: '#FCF9F4', rgb: '252, 249, 244', cmyk: '0, 1, 3, 1' },
+  ivorySand: { name: 'Ivory Sand', hex: '#E5DCCE', rgb: '229, 220, 206', cmyk: '0, 4, 10, 10' },
+  seaMist: { name: 'Caribbean Sea Mist', hex: '#EAF3F7', rgb: '234, 243, 247', cmyk: '5, 2, 0, 3' },
+  lagoonMist: { name: 'Lagoon Mist', hex: '#DCEBF2', rgb: '220, 235, 242', cmyk: '9, 3, 0, 5' },
+  coastalSky: { name: 'Coastal Sky White', hex: '#F4F9FC', rgb: '244, 249, 252', cmyk: '3, 1, 0, 1' },
+  coastalCream: { name: 'Coastal Cream', hex: '#F9FCFD', rgb: '249, 252, 253', cmyk: '2, 0, 0, 1' },
+  seaGlassHeader: { name: 'Sea Glass Header', hex: '#C8DDE7', rgb: '200, 221, 231', cmyk: '13, 4, 0, 9' },
+  seaGlass: { name: 'Sea Glass', hex: '#C9DEE8', rgb: '201, 222, 232', cmyk: '13, 4, 0, 9' },
 } as const;
+
+export const stonePairings = [
+  {
+    id: 'caribbean-sea-mist',
+    label: 'Light Blue Caribbean',
+    note: 'Current site default on this test branch',
+    background: brandColors.seaMist.hex,
+    band: brandColors.lagoonMist.hex,
+    card: brandColors.coastalCream.hex,
+    border: brandColors.seaGlass.hex,
+  },
+  {
+    id: 'ivory-linen',
+    label: 'Logo Ivory + Ivory Linen',
+    note: 'Ivory comparison',
+    background: brandColors.logoIvory.hex,
+    band: brandColors.ivoryLinen.hex,
+    card: brandColors.cardCream.hex,
+    border: brandColors.ivorySand.hex,
+  },
+  {
+    id: 'limestone-driftwood',
+    label: 'Pale Limestone + Warm Driftwood',
+    note: 'Stone comparison',
+    background: brandColors.paleLimestone.hex,
+    band: brandColors.warmDriftwood.hex,
+    card: brandColors.cardCream.hex,
+    border: brandColors.ivorySand.hex,
+  },
+  {
+    id: 'limestone-taupe',
+    label: 'Pale Limestone + Soft Taupe Stone',
+    note: 'Deeper alternating band',
+    background: brandColors.paleLimestone.hex,
+    band: brandColors.softTaupeStone.hex,
+    card: brandColors.cardCream.hex,
+    border: brandColors.ivorySand.hex,
+  },
+  {
+    id: 'oatmeal-limestone',
+    label: 'Oatmeal Stone + Pale Limestone',
+    note: 'Lighter stone pairing',
+    background: brandColors.oatmealStone.hex,
+    band: brandColors.paleLimestone.hex,
+    card: brandColors.cardCream.hex,
+    border: brandColors.ivorySand.hex,
+  },
+  {
+    id: 'oatmeal-driftwood',
+    label: 'Oatmeal Stone + Warm Driftwood',
+    note: 'Soft oatmeal pairing',
+    background: brandColors.oatmealStone.hex,
+    band: brandColors.warmDriftwood.hex,
+    card: brandColors.cardCream.hex,
+    border: brandColors.ivorySand.hex,
+  },
+] as const;
 
 export const logo = {
   alt: 'Aster & Ivory Travel Company logo',

@@ -1,0 +1,200 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { brandColors, stonePairings } from '../data/site';
+
+const swatches = [
+  brandColors.slateOcean,
+  brandColors.slateNavy,
+  brandColors.harborSlate,
+  brandColors.deepSlate,
+  brandColors.burnishedGold,
+  brandColors.logoIvory,
+  brandColors.logoGold,
+  brandColors.logoInkSlate,
+  brandColors.seaMist,
+  brandColors.lagoonMist,
+  brandColors.coastalSky,
+  brandColors.coastalCream,
+  brandColors.seaGlassHeader,
+  brandColors.seaGlass,
+  brandColors.ivoryLinen,
+  brandColors.cardCream,
+  brandColors.ivorySand,
+  brandColors.paleLimestone,
+  brandColors.warmDriftwood,
+  brandColors.softTaupeStone,
+  brandColors.oatmealStone,
+];
+---
+
+<Layout
+  title="Palette comparison"
+  description="Internal Aster & Ivory color palette and Light Blue Caribbean pairing comparison."
+  noindex={true}
+>
+  <section class="page-hero wrap">
+    <p class="eyebrow">Internal review</p>
+    <h1>Brand palette and Caribbean pairings</h1>
+    <p>
+      This page is for comparing Jessica’s color tokens on a desktop monitor. The Light Blue
+      Caribbean theme is the current default on this test branch. Ivory and stone pairings remain
+      available for comparison. It is not linked in the main navigation.
+    </p>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-heading">
+      <p class="eyebrow">Tokens</p>
+      <h2>Hex, RGB, and CMYK</h2>
+    </div>
+    <div class="swatch-grid">
+      {
+        swatches.map((swatch) => (
+          <article class="swatch-card">
+            <div class="swatch-chip" style={`background:${swatch.hex}`}></div>
+            <h3>{swatch.name}</h3>
+            <p>Hex {swatch.hex}</p>
+            <p>RGB {swatch.rgb}</p>
+            {swatch.cmyk && <p>CMYK {swatch.cmyk}</p>}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-heading">
+      <p class="eyebrow">Live preview</p>
+      <h2>Caribbean, ivory, and stone pairings</h2>
+      <p>
+        Choose a pairing to preview elevated card surfaces, Slate Ocean headings and buttons,
+        Burnished Gold accents, and Ink Slate body text. Light Blue Caribbean is the recommended
+        default on this test branch.
+      </p>
+    </div>
+    <div class="pairing-controls" role="group" aria-label="Background pairing options">
+      {
+        stonePairings.map((pairing, index) => (
+          <button
+            class:list={['button', index === 0 ? '' : 'button-secondary']}
+            type="button"
+            data-pairing={pairing.id}
+            data-background={pairing.background}
+            data-band={pairing.band}
+            data-card={pairing.card}
+            data-border={pairing.border}
+            data-band-label={pairing.label.includes(' + ') ? pairing.label.split(' + ')[1] : 'Lagoon Mist'}
+            data-card-copy={
+              pairing.id === 'caribbean-sea-mist'
+                ? 'Coastal cream surfaces sit on the sea-mist canvas. Headings and the primary button use Slate Ocean. Body text uses Logo Ink Slate.'
+                : pairing.id === 'ivory-linen'
+                  ? 'Card Cream surfaces sit on the ivory canvas. Headings and the primary button use Slate Ocean. Body text uses Logo Ink Slate.'
+                  : 'Card Cream surfaces sit on the selected stone canvas. Headings and the primary button use Slate Ocean. Body text uses Logo Ink Slate.'
+            }
+            data-band-copy={
+              pairing.id === 'caribbean-sea-mist'
+                ? 'This band shows how a pale lagoon tint separates sections while the page stays unmistakably light Caribbean blue.'
+                : pairing.id === 'ivory-linen'
+                  ? 'This band shows how a soft ivory-linen tint separates sections while the page stays unmistakably ivory.'
+                  : 'This band shows how the selected stone tint separates sections while the page stays calm and editorial.'
+            }
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          >
+            {pairing.label}
+          </button>
+        ))
+      }
+    </div>
+    <p class="pairing-note" data-pairing-note>
+      Current site default: Light Blue Caribbean sea-mist background with lagoon-mist bands.
+    </p>
+    <div
+      class="pairing-preview"
+      data-pairing-preview
+      style={`--preview-bg:${stonePairings[0].background}; --preview-band:${stonePairings[0].band}; --preview-card:${stonePairings[0].card}; --preview-border:${stonePairings[0].border};`}
+    >
+      <div class="pairing-preview-main">
+        <article class="pairing-sample-card">
+          <p class="eyebrow">Sample card</p>
+          <h3>Caribbean getaways for couples</h3>
+          <p data-card-copy>
+            Coastal cream surfaces sit on the sea-mist canvas. Headings and the primary button use
+            Slate Ocean. Body text uses Logo Ink Slate.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="/inquire/#discovery-call">Book a Discovery Call</a>
+          </div>
+        </article>
+      </div>
+      <div class="pairing-preview-band">
+        <article class="pairing-sample-card">
+          <p class="eyebrow">Alternating band</p>
+          <h3 data-band-heading>Lagoon Mist band</h3>
+          <p data-band-copy>
+            This band shows how a pale lagoon tint separates sections while the page stays
+            unmistakably light Caribbean blue.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const preview = document.querySelector('[data-pairing-preview]');
+  const note = document.querySelector('[data-pairing-note]');
+  const bandHeading = document.querySelector('[data-band-heading]');
+  const cardCopy = document.querySelector('p[data-card-copy]');
+  const bandCopy = document.querySelector('p[data-band-copy]');
+  const buttons = document.querySelectorAll('[data-pairing]');
+
+  buttons.forEach((button) => {
+    if (!(button instanceof HTMLButtonElement) || !(preview instanceof HTMLElement)) {
+      return;
+    }
+
+    button.addEventListener('click', () => {
+      const background = button.dataset.background;
+      const band = button.dataset.band;
+      const card = button.dataset.card;
+      const border = button.dataset.border;
+      if (!background || !band) {
+        return;
+      }
+
+      preview.style.setProperty('--preview-bg', background);
+      preview.style.setProperty('--preview-band', band);
+      if (card) {
+        preview.style.setProperty('--preview-card', card);
+      }
+      if (border) {
+        preview.style.setProperty('--preview-border', border);
+      }
+
+      buttons.forEach((item) => {
+        if (!(item instanceof HTMLButtonElement)) {
+          return;
+        }
+        const selected = item === button;
+        item.setAttribute('aria-pressed', String(selected));
+        item.classList.toggle('button-secondary', !selected);
+      });
+
+      if (note instanceof HTMLElement) {
+        note.textContent = `${button.textContent?.trim() ?? 'Selected pairing'} is showing in the preview below.`;
+      }
+
+      if (bandHeading instanceof HTMLElement) {
+        bandHeading.textContent = `${button.dataset.bandLabel ?? 'Selected'} band`;
+      }
+
+      if (cardCopy instanceof HTMLElement && button.dataset.cardCopy) {
+        cardCopy.textContent = button.dataset.cardCopy;
+      }
+
+      if (bandCopy instanceof HTMLElement && button.dataset.bandCopy) {
+        bandCopy.textContent = button.dataset.bandCopy;
+      }
+    });
+  });
+</script>

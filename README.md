@@ -47,20 +47,41 @@ Routes:
 - `/about/` Jessica and Aster & Ivory Travel Company
 - `/inquire/` Discovery call and trip inquiry
 - `/thank-you/` Form confirmation page (`noindex`)
+- `/palette/` Internal color and Caribbean, ivory, and stone-pairing comparison (`noindex`, not in the main nav)
 
 ## Brand color palette
 
-Use these exact hex values on the website, itineraries, business cards, and Canva or Tern templates. The same list lives in `src/data/site.ts` as `brandColors`.
+Use these exact values on the website, itineraries, business cards, and Canva or Tern templates. The same list lives in `src/data/site.ts` as `brandColors`. Preview the Caribbean, ivory, and stone pairings at `/palette/` (not linked in the main nav).
 
-| Role | Hex | Use |
-| --- | --- | --- |
-| Warm ivory | `#F7F2EA` | Page background, light surfaces |
-| Travertine | `#EFE7DA` | Secondary stone background |
-| Linen | `#E5DAC7` | Photo frames, quiet fills |
-| Antique gold | `#B48A2E` | Rules, borders, decorative gold |
-| Antique gold, deep | `#7A5A16` | Small gold text (keeps WCAG AA contrast) |
-| Slate / ocean blue | `#3D5A6C` | Body copy and supporting text |
-| Charcoal navy | `#1E2B34` | Headings, buttons, footer emphasis |
+This test branch uses the Light Blue Caribbean theme. Ivory and stone tokens remain documented for comparison.
+
+| Name | Hex | RGB | CMYK | Use |
+| --- | --- | --- | --- | --- |
+| Slate Ocean | `#2C4251` | `44, 66, 81` | `46, 19, 0, 68` | Previous heading and footer token |
+| Slate Navy | `#3A506B` | `58, 80, 107` | `46, 25, 0, 58` | Hero background, headings, primary buttons |
+| Harbor Slate | `#566B82` | `86, 107, 130` | `34, 18, 0, 49` | Planning fees section and fee cards |
+| Deep Slate | `#2C3D54` | `44, 61, 84` | `48, 27, 0, 67` | Footer background |
+| Burnished Gold | `#9A7B48` | `154, 123, 72` | `0, 20, 53, 40` | Borders, hairlines, icons, decorative accents |
+| Logo Ivory | `#F7F2EA` | `247, 242, 234` | `0, 2, 5, 3` | Logo seal surface and ivory comparison canvas |
+| Logo Gold | `#B3892B` | `179, 137, 43` | `0, 23, 76, 30` | Compass gold from the logo |
+| Logo Ink Slate | `#1E2B34` | `30, 43, 52` | `42, 17, 0, 80` | Body text |
+| Caribbean Sea Mist | `#EAF3F7` | `234, 243, 247` | `5, 2, 0, 3` | Main page background |
+| Lagoon Mist | `#DCEBF2` | `220, 235, 242` | `9, 3, 0, 5` | Alternating section bands |
+| Coastal Sky White | `#F4F9FC` | `244, 249, 252` | `3, 1, 0, 1` | Header and text on dark surfaces |
+| Coastal Cream | `#F9FCFD` | `249, 252, 253` | `2, 0, 0, 1` | Cards, tiles, and elevated surfaces |
+| Sea Glass Header | `#C8DDE7` | `200, 221, 231` | `13, 4, 0, 9` | Header hairline |
+| Sea Glass | `#C9DEE8` | `201, 222, 232` | `13, 4, 0, 9` | Card borders and cool hairlines |
+| Ivory Linen | `#F0E8DC` | `240, 232, 220` | `0, 3, 8, 6` | Ivory comparison bands |
+| Card Cream | `#FCF9F4` | `252, 249, 244` | `0, 1, 3, 1` | Ivory comparison cards |
+| Ivory Sand | `#E5DCCE` | `229, 220, 206` | `0, 4, 10, 10` | Ivory comparison borders |
+| Pale Limestone | `#E7E1DB` | `231, 225, 219` | `0, 3, 5, 9` | Stone comparison option |
+| Warm Driftwood | `#DFD8D1` | `223, 216, 209` | `0, 3, 6, 13` | Stone comparison option |
+| Soft Taupe Stone | `#D9D1C9` | `217, 209, 201` | `0, 4, 7, 15` | Stone comparison option |
+| Oatmeal Stone | `#EAE4DE` | `234, 228, 222` | `0, 3, 5, 8` | Stone comparison option |
+
+Small eyebrow and label text uses `#73592E` or Slate Ocean so contrast stays at WCAG AA. Burnished Gold stays on rules, borders, icons, and dark-background accents.
+
+Current pairing on this test branch: Caribbean Sea Mist page background, Coastal Cream cards, Lagoon Mist bands, Sea Glass borders, Slate Navy hero/headings/buttons, Harbor Slate fees, and Deep Slate footer. Ivory and stone options remain on `/palette/` for comparison.
 
 Typography: **Cinzel** for headings, **Source Sans 3** for body text.
 

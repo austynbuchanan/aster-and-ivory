@@ -8,20 +8,22 @@ interface Props {
 const { heading = 'How planning works' } = Astro.props;
 ---
 
-<section class="section wrap" aria-labelledby="planning-heading">
-  <div class="section-heading">
-    <p class="eyebrow">The process</p>
-    <h2 id="planning-heading">{heading}</h2>
-  </div>
-  <div class="process-grid">
-    {
-      processSteps.map((item) => (
-        <article class="process-card">
-          <span class="step-label">{item.step}</span>
-          <h3>{item.title}</h3>
-          <p>{item.summary}</p>
-        </article>
-      ))
-    }
+<section class="band">
+  <div class="section wrap" aria-labelledby="planning-heading">
+    <div class="section-heading">
+      <p class="eyebrow">The process</p>
+      <h2 id="planning-heading">{heading}</h2>
+    </div>
+    <div class="process-grid">
+      {
+        processSteps.map((item) => (
+          <article class="process-card">
+            <span class="step-label">{item.step}</span>
+            <h3>{item.title}</h3>
+            <p>{item.summary}</p>
+          </article>
+        ))
+      }
+    </div>
   </div>
 </section>
