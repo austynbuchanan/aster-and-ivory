@@ -57,7 +57,10 @@ This test branch uses the Light Blue Caribbean theme. Ivory and stone tokens rem
 
 | Name | Hex | RGB | CMYK | Use |
 | --- | --- | --- | --- | --- |
-| Slate Ocean | `#2C4251` | `44, 66, 81` | `46, 19, 0, 68` | Headings, primary buttons, footer |
+| Slate Ocean | `#2C4251` | `44, 66, 81` | `46, 19, 0, 68` | Previous heading and footer token |
+| Slate Navy | `#3A506B` | `58, 80, 107` | `46, 25, 0, 58` | Hero background, headings, primary buttons |
+| Harbor Slate | `#566B82` | `86, 107, 130` | `34, 18, 0, 49` | Planning fees section and fee cards |
+| Deep Slate | `#2C3D54` | `44, 61, 84` | `48, 27, 0, 67` | Footer background |
 | Burnished Gold | `#9A7B48` | `154, 123, 72` | `0, 20, 53, 40` | Borders, hairlines, icons, decorative accents |
 | Logo Ivory | `#F7F2EA` | `247, 242, 234` | `0, 2, 5, 3` | Logo seal surface and ivory comparison canvas |
 | Logo Gold | `#B3892B` | `179, 137, 43` | `0, 23, 76, 30` | Compass gold from the logo |
@@ -78,7 +81,7 @@ This test branch uses the Light Blue Caribbean theme. Ivory and stone tokens rem
 
 Small eyebrow and label text uses `#73592E` or Slate Ocean so contrast stays at WCAG AA. Burnished Gold stays on rules, borders, icons, and dark-background accents.
 
-Current pairing on this test branch: Caribbean Sea Mist page background, Coastal Cream cards, Lagoon Mist bands, Sea Glass borders, Slate Ocean headings/buttons/footer. Ivory and stone options remain on `/palette/` for comparison.
+Current pairing on this test branch: Caribbean Sea Mist page background, Coastal Cream cards, Lagoon Mist bands, Sea Glass borders, Slate Navy hero/headings/buttons, Harbor Slate fees, and Deep Slate footer. Ivory and stone options remain on `/palette/` for comparison.
 
 Typography: **Cinzel** for headings, **Source Sans 3** for body text.
 

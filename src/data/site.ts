@@ -76,6 +76,9 @@ export const sellerOfTravelLine = sellerOfTravel
  */
 export const brandColors = {
   slateOcean: { name: 'Slate Ocean', hex: '#2C4251', rgb: '44, 66, 81', cmyk: '46, 19, 0, 68' },
+  slateNavy: { name: 'Slate Navy', hex: '#3A506B', rgb: '58, 80, 107', cmyk: '46, 25, 0, 58' },
+  harborSlate: { name: 'Harbor Slate', hex: '#566B82', rgb: '86, 107, 130', cmyk: '34, 18, 0, 49' },
+  deepSlate: { name: 'Deep Slate', hex: '#2C3D54', rgb: '44, 61, 84', cmyk: '48, 27, 0, 67' },
   burnishedGold: { name: 'Burnished Gold', hex: '#9A7B48', rgb: '154, 123, 72', cmyk: '0, 20, 53, 40' },
   burnishedGoldDeep: { name: 'Burnished Gold, deep', hex: '#73592E', rgb: '115, 89, 46' },
   logoIvory: { name: 'Logo Ivory', hex: '#F7F2EA', rgb: '247, 242, 234', cmyk: '0, 2, 5, 3' },

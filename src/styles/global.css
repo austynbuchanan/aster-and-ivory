@@ -1,5 +1,8 @@
 :root {
   --slate-ocean: #2c4251;
+  --slate-navy: #3a506b;
+  --harbor-slate: #566b82;
+  --deep-slate: #2c3d54;
   --burnished-gold: #9a7b48;
   --burnished-gold-deep: #73592e;
   --logo-ivory: #f7f2ea;
@@ -19,22 +22,22 @@
   --sea-glass: #c9dee8;
   --sea-glass-header: #c8dde7;
   --hairline: rgba(154, 123, 72, 0.22);
-  --ivory: var(--coastal-sky);
+  --ivory: var(--logo-ivory);
   --paper: var(--coastal-cream);
   --travertine: var(--lagoon-mist);
   --linen: var(--sea-glass);
   --cream: var(--coastal-cream);
   --ink: var(--logo-ink-slate);
-  --muted: var(--slate-ocean);
-  --slate: var(--slate-ocean);
+  --muted: var(--logo-ink-slate);
+  --slate: var(--logo-ink-slate);
   --line: var(--sea-glass);
   --gold: var(--burnished-gold);
   --gold-deep: var(--burnished-gold-deep);
   --gold-soft: var(--burnished-gold);
-  --navy: var(--slate-ocean);
-  --navy-deep: var(--logo-ink-slate);
+  --navy: var(--slate-navy);
+  --navy-deep: var(--deep-slate);
   --white: var(--coastal-cream);
-  --on-dark: var(--coastal-sky);
+  --on-dark: var(--logo-ivory);
   --danger: #8a3d32;
   --shadow: 0 16px 36px rgba(44, 66, 81, 0.1), 0 1px 0 rgba(255, 255, 255, 0.7);
   --logo-seal-shadow:
@@ -171,9 +174,9 @@ a:hover {
 
 .brand-logo-hero img {
   box-shadow:
-    0 16px 34px rgba(44, 66, 81, 0.16),
-    0 0 0 1px rgba(200, 221, 231, 0.98),
-    0 1px 0 rgba(255, 255, 255, 0.78);
+    0 18px 36px rgba(15, 24, 30, 0.32),
+    0 0 0 1px rgba(247, 242, 234, 0.34),
+    0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .brand-logo-footer img {
@@ -193,7 +196,7 @@ a:hover {
 }
 
 .brand-name {
-  color: var(--slate-ocean);
+  color: var(--slate-navy);
   font-family: var(--serif);
   font-size: 1.05rem;
   font-weight: 600;
@@ -365,7 +368,53 @@ button.button:hover {
 
 .hero,
 .page-hero {
-  padding: clamp(3rem, 7vw, 5.5rem) 0 3rem;
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding: clamp(3rem, 7vw, 5.5rem) max(var(--gutter), calc((100% - var(--measure)) / 2)) 3rem;
+  background: var(--slate-navy);
+  color: var(--logo-ivory);
+}
+
+.hero h1,
+.page-hero h1,
+.hero .lede,
+.page-hero p,
+.hero .eyebrow,
+.page-hero .eyebrow {
+  color: var(--logo-ivory);
+}
+
+.hero .hero-rule,
+.page-hero .hero-rule {
+  background: linear-gradient(90deg, var(--logo-gold), transparent);
+}
+
+.hero .button,
+.page-hero .button {
+  background: var(--logo-ivory);
+  border-color: var(--logo-ivory);
+  color: var(--slate-navy);
+}
+
+.hero .button:hover,
+.page-hero .button:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--deep-slate);
+}
+
+.hero .button-secondary,
+.page-hero .button-secondary {
+  background: transparent;
+  border-color: var(--logo-ivory);
+  color: var(--logo-ivory);
+}
+
+.hero .button-secondary:hover,
+.page-hero .button-secondary:hover {
+  background: rgba(247, 242, 234, 0.12);
+  color: #ffffff;
 }
 
 .hero-layout {
@@ -416,7 +465,7 @@ button.button:hover {
 h1,
 h2,
 h3 {
-  color: var(--slate-ocean);
+  color: var(--slate-navy);
   font-family: var(--serif);
   font-weight: 500;
   line-height: 1.18;
@@ -446,6 +495,16 @@ h3 {
   max-width: 40rem;
   color: var(--slate);
   font-size: 1.05rem;
+}
+
+.hero .lede,
+.page-hero p,
+.page-hero a {
+  color: var(--logo-ivory);
+}
+
+.page-hero a:hover {
+  color: #ffffff;
 }
 
 .hero-actions,
@@ -651,9 +710,28 @@ h3 {
   margin-top: 0.85rem;
 }
 
+.investment-band {
+  background: var(--harbor-slate);
+  color: var(--logo-ivory);
+}
+
+.investment-band .eyebrow,
+.investment-band h2,
+.investment-band .section-heading p,
+.investment-band .investment-note,
+.investment-card p {
+  color: var(--logo-ivory);
+}
+
+.investment-band .investment-card {
+  border-color: var(--logo-gold);
+  background: var(--harbor-slate);
+  box-shadow: 0 16px 32px rgba(15, 24, 30, 0.18);
+}
+
 .investment-card .investment-kicker {
   margin: 0 0 0.35rem;
-  color: var(--gold-deep);
+  color: var(--logo-ivory);
   font-family: var(--serif);
   font-size: 0.75rem;
   letter-spacing: 0.16em;
@@ -662,7 +740,7 @@ h3 {
 
 .investment-card .investment-price {
   margin: 0 0 0.75rem;
-  color: var(--navy);
+  color: var(--logo-ivory);
   font-family: var(--serif);
   font-size: 2rem;
   letter-spacing: 0.04em;
@@ -672,6 +750,22 @@ h3 {
   max-width: 42rem;
   margin: 1.25rem 0 0;
   color: var(--slate);
+}
+
+.investment-band .investment-note {
+  color: var(--logo-ivory);
+}
+
+.investment-band .button {
+  background: var(--logo-ivory);
+  border-color: var(--logo-ivory);
+  color: var(--slate-navy);
+}
+
+.investment-band .button:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--deep-slate);
 }
 
 .newsletter-band {
@@ -762,7 +856,7 @@ h3 {
 .site-footer {
   border-top: 1px solid var(--burnished-gold);
   padding: 2rem 0 2.4rem;
-  background: var(--slate-ocean);
+  background: var(--deep-slate);
   color: var(--on-dark);
 }
 
@@ -1026,19 +1120,19 @@ h3 {
 }
 
 .pairing-controls button[aria-pressed="true"] {
-  background: var(--slate-ocean);
-  border-color: var(--slate-ocean);
+  background: var(--slate-navy);
+  border-color: var(--slate-navy);
   color: var(--on-dark);
 }
 
 .pairing-controls button[aria-pressed="false"] {
   background: transparent;
-  border-color: var(--slate-ocean);
-  color: var(--slate-ocean);
+  border-color: var(--slate-navy);
+  color: var(--slate-navy);
 }
 
 .pairing-note {
-  color: var(--slate-ocean);
+  color: var(--slate-navy);
 }
 
 .pairing-preview {
